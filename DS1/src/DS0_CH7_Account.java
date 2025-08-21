@@ -18,7 +18,7 @@ public class DS0_CH7_Account {
         }
     }
     public boolean withdraw (double amount){
-        if (amount > this.balance || amount < 0){
+        if (amount > this.balance || amount <= 0){
             return false;
         }
         else{
