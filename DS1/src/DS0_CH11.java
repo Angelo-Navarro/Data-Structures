@@ -13,7 +13,7 @@ public class DS0_CH11 {
             if (maze[row][column] == 'W')
                 return false;
             else{
-                return isSolvable(maze, beenThere, column, row+1) || //Down
+                return  isSolvable(maze, beenThere, column, row+1) || //Down
                         isSolvable(maze, beenThere, column, row-1) || //up
                         isSolvable(maze, beenThere, column+1, row) || //right
                         isSolvable(maze, beenThere, column-1, row); //left
