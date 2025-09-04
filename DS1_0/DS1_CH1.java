@@ -13,10 +13,10 @@ public class DS1_CH1 {
             int num = 0;
             while (scanner.hasNextLine()) {
                 String line = scanner.nextLine();
-                String[] parts = line.trim().split(" ");
-                parts = parts.split(" ");
+                String[] parts = line.trim().split("[,]");
                 for (String s: parts){
-                    num += Integer.parseInt(s);
+                    if (!s.isEmpty())
+                        num += Integer.parseInt(s.trim());
                 }
                 temp.add(num);
                 num = 0;
