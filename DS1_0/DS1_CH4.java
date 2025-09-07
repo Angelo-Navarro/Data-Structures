@@ -12,7 +12,7 @@ public class DS1_CH4 {
             int row = Integer.parseInt(rowCol[1]);
             int[][] copy = new int [row][col];
             int rowsPassed = 0;
-            while (scanner.hasNextLine() && rowsPassed <= row){
+            while (scanner.hasNextLine() && rowsPassed < row){
                 String line = scanner.nextLine();
                 String[] parts = line.split (" ");
                 for (int x = 0; x < col; x++){
@@ -24,33 +24,21 @@ public class DS1_CH4 {
             int holder = 0;
             for (int r = 0; r < copy.length; r++){
                 for (int c = 0; c < copy[0].length; c++){
-                    holder += copy[r][c];
-                    if (r == 0 && copy.length != 1){
-                        holder += copy[r+1][c];
+                    int sum = copy[r][c]; // Start with the current cell
+                    if (r - 1 >= 0) {
+                        sum += copy[r - 1][c];
                     }
-                    else if (copy.length != 1){
-                        holder += copy[r-1][c];
+                    if (r + 1 < row) {
+                        sum += copy[r + 1][c];
                     }
-                    if (c == 0 && copy[0].length != 1){
-                        holder += copy[r][c+1];
+                    if (c - 1 >= 0) {
+                        sum += copy[r][c - 1];
                     }
-                    else if (copy.length != 1){
-                        holder += copy[r][c-1];
+                    if (c + 1 < col) {
+                        sum += copy[r][c + 1];
                     }
-                    if (c == copy[0].length-1&& copy[0].length != 1){
-                        holder += copy [r][c-1];
-                    }
-                    else if (copy.length != 1){
-                        holder += copy[r][c+1];
-                    }
-                    if (r == copy.length-1 && copy.length != 1){
-                        holder += copy[r-1][c];
-                    }
-                    else if (copy.length != 1){
-                        holder += copy[r+1][c];
-                    }
-                    if (holder >= max || max == 0){
-                        max = holder;
+                    if (sum > max) {
+                        max = sum;
                     }
                 }
             }
