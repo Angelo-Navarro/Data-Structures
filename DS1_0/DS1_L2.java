@@ -13,11 +13,11 @@ public class DS1_L2 {
             if (save.exists()) {
                 Scanner scanner = new Scanner(save);
                 int rowCount = 0;
-                while (scanner.hasNextLine() && rowCount < 3){
+                while (rowCount < 3){
                     String line = scanner.nextLine();
-                    String[] parts = line.trim().split (" ");
+                    String[] parts = line.split (" ");
                     for (int c = 0; c < parts.length; c++){
-                        board[rowCount][c] = parts[c].toCharArray()[0];
+                        board[rowCount][c] = parts[c].charAt(0);
                     }
                     rowCount++;
                 }
@@ -40,6 +40,7 @@ public class DS1_L2 {
     while ( !isWon && row != 3 && col != 3) {
         drawBoard(board);
         if (playerTurn%2 == 0){// P1 X
+            check = true;
             do {
                 System.out.print("\nEnter a column from 0 - 2:");
                 col = scanner.nextInt();
@@ -56,23 +57,54 @@ public class DS1_L2 {
             if (row != 3 && col != 3) {
                 board[row][col] = 'X';
             }
-
+            isWon = isWinner(board, 'X');
             playerTurn++;
         }
-        else{
-            playerTurn++;//Computer 0
-
+        else{ //Computer 0
+            int compRow = -1;
+            int compCol = -3;
+            check = true;
+            do {
+                compRow = (int) (Math.random() * 3);
+                compCol = (int) (Math.random() * 3);
+                if (board[compRow][compCol] =='N'){
+                    System.out.print ("im being run");
+                    check = false;
+                }
+            } while (check);
+            if (compRow != 3 && compCol != 3){
+                board[compRow][compCol] = 'O';
+                System.out.print ("Computer placed at [" + compRow + "," + compCol + "]\n");
+            }
+            isWon = isWinner(board, 'O');
+            playerTurn++;
         }
     }
-    //saveFile(board, save);
+    if (row == 3 || col == 3) {
         FileWriter fw = new FileWriter(save, false);
         PrintWriter pw = new PrintWriter(fw);
-        for (int r = 0; r < board.length; r++){
-            for (int c = 0; c < board[0].length; c++){
-                pw.print (board[r][c] + " ");
+        for (int r = 0; r < board.length; r++) {
+            for (int c = 0; c < board[0].length; c++) {
+                pw.print(board[r][c] + " ");
             }
-            pw.print ("\n");
+            if (row != board.length - 1) {
+                pw.print("\n");
+            }
         }
+        pw.close();
+        fw.close();
+    }
+    else if (isWon){
+        char winner = ' ';
+        if (playerTurn%2 != 0){
+            winner = 'X';
+        }
+        else{
+            winner = '0';
+        }
+        System.out.print ("The winner is " + winner + "!!!");
+        save.delete();
+    }
     }
     public static void drawBoard (char[][] board){
         String result = "";
@@ -145,5 +177,77 @@ public class DS1_L2 {
                 }
 
         }*/
+        public static boolean isWinner (char [][] board, char player){
+            boolean hm = false;
+            if (player == 'O'){
+                // for O's going vertical on the left column
+                if (board [0][0] == 'O' && board [1][0] == 'O' && board [2][0] == 'O'){
+                    hm = true;
+                }
+                // for O's going vertical in the middle column
+                else if (board [0][1] == 'O' && board [1][1] == 'O' && board [2][1] == 'O'){
+                    hm = true;
+                }
+                // for O's going vertical on the right column
+                else if (board [0][2] == 'O' && board [1][2] == 'O' && board [2][2] == 'O'){
+                    hm = true;
+                }
+                // for O's going horizontal on the 1st row
+                else if (board [0][0] == 'O' && board [0][1] == 'O' && board [0][2] == 'O'){
+                    hm = true;
+                }
+                // for O's going horizontal on the 2nd row
+                else if (board [1][0] == 'O' && board [1][1] == 'O' && board [1][2] == 'O'){
+                    hm = true;
+                }
+                // for O's going horizontal on the 3rd row
+                else if (board [2][0] == 'O' && board [2][1] == 'O' && board [2][2] == 'O'){
+                    hm = true;
+                }
+                //for O's crossing left to right down
+                else if (board [0][0] == 'O' && board [1][1] == 'O' && board [2][2] == 'O'){
+                    hm = true;
+                }
+                //for O's crossing left to write up
+                else if (board [2][0] == 'O' && board [1][1] == 'O' && board [0][2] == 'O'){
+                    hm = true;
+                }
+            }
+            else if (player == 'X'){
+                // for X's going vertical on the left column
+                if (board [0][0] == 'X' && board [1][0] == 'X' && board [2][0] == 'X'){
+                    hm = true;
+                }
+                // for X's going vertical in the middle column
+                else if (board [0][1] == 'X' && board [1][1] == 'X' && board [2][1] == 'X'){
+                    hm = true;
+                }
+                // for X's going vertical on the right column
+                else if (board [0][2] == 'X' && board [1][2] == 'X' && board [2][2] == 'X'){
+                    hm = true;
+                }
+                // for X's going horizontal on the 1st row
+                else if (board [0][0] == 'X' && board [0][1] == 'X' && board [0][2] == 'X'){
+                    hm = true;
+                }
+                // for X's going horizontal on the 2nd row
+                else if (board [1][0] == 'X' && board [1][1] == 'X' && board [1][2] == 'X'){
+                    hm = true;
+                }
+                // for X's going horizontal on the 3rd row
+                else if (board [2][0] == 'X' && board [2][1] == 'X' && board [2][2] == 'X'){
+                    hm = true;
+                }
+                //for X's crossing left to right down
+                else if (board [0][0] == 'X' && board [1][1] == 'X' && board [2][2] == 'X'){
+                    hm = true;
+                }
+                //for X's crossing left to write up
+                else if (board [2][0] == 'X' && board [1][1] == 'X' && board [0][2] == 'X'){
+                    hm = true;
+                }
+            }
+            return hm;
+        }
     }
 
