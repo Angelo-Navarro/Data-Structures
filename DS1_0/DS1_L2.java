@@ -8,7 +8,6 @@ public class DS1_L2 {
                 {'N', 'N', 'N'},
                 {'N', 'N', 'N'},
         };
-
             File save = new File("save.txt");
             if (save.exists()) {
                 Scanner scanner = new Scanner(save);
