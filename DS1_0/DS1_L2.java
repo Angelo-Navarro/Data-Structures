@@ -8,6 +8,7 @@ public class DS1_L2 {
                 {'N', 'N', 'N'},
                 {'N', 'N', 'N'},
         };
+        int checker = -1;
             File save = new File("save.txt");
             if (save.exists()) {
                 Scanner scanner = new Scanner(save);
@@ -36,7 +37,7 @@ public class DS1_L2 {
     int col = -1;
     boolean check = true;
     Scanner scanner = new Scanner (System.in);
-    while ( !isWon && row != 3 && col != 3) {
+    while ( !isWon && row != 3 && col != 3 && !isCat(board)) {
         drawBoard(board);
         if (playerTurn%2 == 0){// P1 X
             check = true;
@@ -79,9 +80,9 @@ public class DS1_L2 {
             playerTurn++;
         }
     }
-    if (row == 3 || col == 3) {
         FileWriter fw = new FileWriter(save, false);
         PrintWriter pw = new PrintWriter(fw);
+    if (row == 3 || col == 3) {
         for (int r = 0; r < board.length; r++) {
             for (int c = 0; c < board[0].length; c++) {
                 pw.print(board[r][c] + " ");
@@ -90,8 +91,7 @@ public class DS1_L2 {
                 pw.print("\n");
             }
         }
-        pw.close();
-        fw.close();
+        checker = 0;
     }
     else if (isWon){
         char winner = ' ';
@@ -101,9 +101,20 @@ public class DS1_L2 {
         else{
             winner = '0';
         }
+        drawBoard(board);
         System.out.print ("The winner is " + winner + "!!!");
         save.delete();
+        pw.print ("N N N \nN N N \nN N N ");
+        checker = 0;
     }
+    else if (isCat(board)){
+        drawBoard(board);
+        System.out.println ("Cat game :-(");
+        save.delete();
+        pw.print ("N N N \nN N N \nN N N ");
+    }
+    pw.close();
+    fw.close();
     }
     public static void drawBoard (char[][] board){
         String result = "";
@@ -247,6 +258,19 @@ public class DS1_L2 {
                 }
             }
             return hm;
+        }
+        public static boolean isCat (char[][] board){
+            int total = 0;
+            for (int r = 0; r < board.length; r++){
+                for (int c = 0; c < board[0].length; c++){
+                    if (board[r][c] != 'N')
+                        total++;
+                }
+            }
+            if (total == 9  && (isWinner(board, 'O') || isWinner(board, 'X')) != true )
+                return true;
+            else
+                return false;
         }
     }
 

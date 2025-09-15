@@ -16,8 +16,9 @@ public class DS1_L1 {
             }
         }
         Scanner scanner = new Scanner (file);
+        // googled what classes to import and what data types and methods I needed to use to access local time.
         ZonedDateTime now = ZonedDateTime.now();
-        DateTimeFormatter formatter = DateTimeFormatter.ofPattern ("EEEE, MMMM, dd, HH:mm:ss yyyy z");
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern ("EEEE, MMMM, dd, HH:mm:ss z yyyy");
         String formattedDateTime = now.format(formatter);
         FileWriter fw = new FileWriter(file, true);
         PrintWriter pw = new PrintWriter(fw);
@@ -25,5 +26,4 @@ public class DS1_L1 {
         fw.close();
         pw.close();
     }
-
 }
