@@ -87,9 +87,7 @@ public class DS1_L2 {
             for (int c = 0; c < board[0].length; c++) {
                 pw.print(board[r][c] + " ");
             }
-            if (row != board.length - 1) {
-                pw.print("\n");
-            }
+            pw.print ("\n");
         }
         checker = 0;
     }

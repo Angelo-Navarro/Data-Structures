@@ -1,3 +1,3 @@
-N N N 
-N N N 
-N N N 
+X O X
+N X O
+O X O
