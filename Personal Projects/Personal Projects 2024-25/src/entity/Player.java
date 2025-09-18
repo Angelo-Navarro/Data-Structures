@@ -26,6 +26,7 @@ public class Player extends entity{
     }
     public void getPlayerImage(){
         try{
+
             up1 = ImageIO.read(Objects.requireNonNull(getClass().getClassLoader().getResourceAsStream("player/playerUP-1.png")));
             up2 = ImageIO.read(Objects.requireNonNull(getClass().getClassLoader().getResourceAsStream("player/playerUP-2.png")));
             down1 = ImageIO.read(Objects.requireNonNull(getClass().getClassLoader().getResourceAsStream("player/playerDOWN-1.png")));
@@ -35,7 +36,8 @@ public class Player extends entity{
             left1 = ImageIO.read(Objects.requireNonNull(getClass().getClassLoader().getResourceAsStream("player/playerLEFT-1.png")));
             left2 = ImageIO.read(Objects.requireNonNull(getClass().getClassLoader().getResourceAsStream("player/playerLEFT-2.png")));
 
-        /*
+
+/*
             up1 = ImageIO.read(getClass().getClassLoader().getResourceAsStream("baby/babyGYART-1.png"));
             up2 = ImageIO.read(getClass().getClassLoader().getResourceAsStream("baby/babyGYART-2.png"));
             down1 = ImageIO.read(getClass().getClassLoader().getResourceAsStream("baby/babyDOWN-1.png"));
@@ -44,7 +46,9 @@ public class Player extends entity{
             right2 = ImageIO.read(getClass().getClassLoader().getResourceAsStream("baby/babyRIGHT-2.png"));
             left1 = ImageIO.read(getClass().getClassLoader().getResourceAsStream("baby/babyLEFT-1.png"));
             left2 = ImageIO.read(getClass().getClassLoader().getResourceAsStream("baby/babyLEFT-2.png"));
-*/
+
+ */
+
 
 
         }catch (IOException e){
