@@ -10,7 +10,10 @@ public class MyQueue <T> implements QueueInterface<T> {
     @Override
     public T element() {
         if (!data.isEmpty())
+        {
+            if (data.get(0))
             return data.get(0);
+        }
         return null;
     }
 
