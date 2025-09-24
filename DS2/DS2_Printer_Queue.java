@@ -23,7 +23,7 @@ public class DS2_Printer_Queue {
         int waiting = 0;
         int time = 0;
         for (int x = 0; x < totalJobs; x++){
-            System.out.print("\n\n");
+            System.out.print("\n");
             int subTime = (int) queue.poll();
             int pages = (int) queue.poll();
             totalPages += pages;
@@ -32,24 +32,21 @@ public class DS2_Printer_Queue {
                 idleTime += subTime-time;
                 time = subTime;
             }
-            System.out.println ("Time " + subTime + "s: Job #" + (x+1) + " Recieved (" + pages + " pages)");
+            System.out.println ("Time " + subTime + "s: Job #" + (x+1) + " Received (" + pages + " pages)");
             System.out.println ("Time " + time + "s: Job #" + (x+1) + " Buffering Started");
             currentJob.setBufferingStart(time);
-            waiting += time-subTime;
             time += 3;
+            waiting += Math.abs (time-subTime);
             System.out.println ("Time " + time + "s: Job #" + (x+1) + " Finished Buffering and Started Printing");
             int printTime = pages*5;
             time += printTime;
             System.out.println ("Time " + time + "s: Job #" + (x+1) + " Finished Printing");
         }
-        System.out.println("Printing Simulation complete.");
-        System.out.print ("Total Print Jobs: " + totalJobs);
-        System.out.print("Total pages: " + totalPages);
-        
-
-
-
-
-
+        System.out.println("\nPrinting Simulation Complete.");
+        System.out.println ("Total Print Jobs: " + totalJobs);
+        System.out.println ("Total Pages: " + totalPages);
+        double avgWait = (double) waiting/ (double) totalJobs;
+        System.out.printf ("Average Job Wait Time: %.1fs", avgWait);
+        System.out.println ("\nIdle Time: " + idleTime + "s");
     }
 }
