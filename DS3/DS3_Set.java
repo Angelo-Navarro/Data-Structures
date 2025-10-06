@@ -1,7 +1,7 @@
 import java.util.Iterator;
 import java.util.ArrayList;
 
-public class DS3_Set implements SetInterface{
+public class DS3_Set<M> implements SetInterface{
     private ArrayList<Object> data = new ArrayList<>();
     @Override
     public boolean add(Object o) {
@@ -31,7 +31,7 @@ public class DS3_Set implements SetInterface{
 
     @Override
     public Iterator iterator() {
-        Iterator<Object> iterator = new Iterator<Object>() {
+        /*Iterator<Object> iterator = new Iterator<Object>() {
             @Override
             public boolean hasNext() {
                 return false;
@@ -43,15 +43,26 @@ public class DS3_Set implements SetInterface{
             }
         };
         return iterator;
+        */
+         return data.iterator();
     }
 
     @Override
     public boolean remove(Object o) {
-        return false;
+        return data.remove(o);
     }
 
     @Override
     public int size() {
-        return 0;
+        return data.size();
+    }
+    public Object[] toArray(){
+        Object[] skib = new Object[data.size()];
+        int x = 0;
+        for (Object o: data){
+            skib[x] = o;
+            x++;
+        }
+        return skib;
     }
 }

@@ -2,12 +2,12 @@
 import java.util.*;
 public class MapMain
 {
-    public static void main(String[]args)
+    public static <S> void main(String[]args)
     {
         Scanner keyboard= new Scanner(System.in);
 
         int choice;
-        DS3_Map<Integer,String> map= new DS3_Map<Integer,String>();
+        DS3_Map<Number, S> map= new DS3_Map<>();
 
         do
         {
