@@ -10,7 +10,7 @@ public class DS3_Map<I extends Number, S> implements MapInterface{
     @Override
     public boolean containsKey(Object key) {
         for (int x =0; x < data.size(); x++){
-            if (data.get(x).getKey() == key){
+            if (data.get(x).getKey().equals(key)){
                 return true;
             }
         }
@@ -20,7 +20,7 @@ public class DS3_Map<I extends Number, S> implements MapInterface{
     @Override
     public boolean containsValue(Object value) {
         for (int x =0; x < data.size(); x++){
-            if (data.get(x).getValue() == value){
+            if (data.get(x).getValue().equals(value)){
                 return true;
             }
         }
@@ -39,7 +39,7 @@ public class DS3_Map<I extends Number, S> implements MapInterface{
     @Override
     public Object get(Object o) {
         for (int x = 0; x < data.size(); x++){
-            if (data.get(x).getKey() == o){
+            if (data.get(x).getKey().equals(o)){
                 return data.get(x).getValue();
             }
         }
@@ -55,9 +55,10 @@ public class DS3_Map<I extends Number, S> implements MapInterface{
     public Object put(Object key, Object value) {
         Object replacedValue = null;
        for (int x = 0; x < data.size(); x++){
-           if (data.get(x).getKey() == key){
+           if (data.get(x).getKey().equals(key)){
                replacedValue = data.get(x).getValue();
                data.get(x).setValue(value);
+               break;
            }
        }
        if (replacedValue == null) {
@@ -91,13 +92,14 @@ public class DS3_Map<I extends Number, S> implements MapInterface{
 
     @Override
     public Object remove(Object key) {
-        Object yes = null;
+
         for (int x = 0; x < data.size(); x++){
-            if (data.get(x).getKey() == key){
-                yes = data.get(x).getValue();
-                data.remove (yes);
+            if (data.get(x).getKey().equals(key)){
+                Object yes = data.get(x).getValue();
+                data.remove (x);
+                return yes;
             }
         }
-        return yes;
+        return null;
     }
 }

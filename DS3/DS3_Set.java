@@ -65,4 +65,18 @@ public class DS3_Set<M> implements SetInterface{
         }
         return skib;
     }
+    public String toString(){
+        String s = "";
+        s += "[";
+        for (int x = 0; x < data.size(); x++){
+            if (x != data.size()-1){
+                s += data.get(x) + ", ";
+            }
+            else{
+                s += data.get(x) + "";
+            }
+        }
+        s += "]";
+        return s;
+    }
 }
