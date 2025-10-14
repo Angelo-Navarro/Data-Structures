@@ -37,11 +37,20 @@ public class DS3_UniqueWords {
         Iterator<Object> setIterate = set.iterator();
         while (setIterate.hasNext()){
             Object next = setIterate.next();
-            if ((String) next == " " || (String) next == "-")
+            if (next.equals(" ") || ((String) next).isEmpty() || ((String) next).isBlank())
                 continue;
-            else {
+            else if (((String) next).contains("’")){
+                String s = "";
+                for (int y = 0; y < ((String) next).length(); y++){
+                    String part = ((String) next).charAt(y) + "";
+                    if (!part.equals ("’")){
+                        s += part;
+                    }
+                }
+                System.out.println (s);
+            }
+            else if (!next.equals("–")) {
                 System.out.println(((String) next).trim());
             }
         }
     }}
-
