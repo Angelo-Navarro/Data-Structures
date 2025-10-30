@@ -1,6 +1,6 @@
-public class DS4_LinkedList<T> implements DS4_LinkedList_Interface<T>{
-    private DS4_LinkedList_Node<T> first;
-    private DS4_LinkedList_Node<T> last;
+public class DS4_LinkedList<Object> implements DS4_LinkedList_Interface<Object>{
+    private DS4_LinkedList_Node<Object> first;
+    private DS4_LinkedList_Node<Object> last;
     private int size = 0;
 
 
@@ -15,40 +15,43 @@ public class DS4_LinkedList<T> implements DS4_LinkedList_Interface<T>{
     }
 
     @Override
-    public T getFirst() {
-        return (T) first.getData();
+    public Object getFirst() {
+        return first.getData();
     }
 
     @Override
-    public T getLast() {
-        return (T) first.getData();
+    public Object getLast() {
+        return (Object) first.getData();
     }
 
     @Override
-    public T removeFirst() {
-
-        return null;
+    public Object removeFirst() {
+        Object stuff = first.getData();
+        first.setData(null);
+        return stuff;
     }
 
     @Override
-    public T removeLast() {
+    public Object removeLast() {
         return null;
     }
 
     @Override
     public void addFirst(Object data) {
-        DS4_LinkedList_Node skib = new DS4_LinkedList_Node<T>();
+        DS4_LinkedList_Node skib = new DS4_LinkedList_Node<Object>();
         skib.setData(data);
         skib.setNext(first);
         first = skib;
+        size();
     }
 
     @Override
     public void addLast(Object data) {
-        DS4_LinkedList_Node grah = new DS4_LinkedList_Node<T>();
+        DS4_LinkedList_Node grah = new DS4_LinkedList_Node<Object>();
         grah.setData(data);
         last.setNext(grah);
         last = grah;
+        size();
     }
 
     @Override
@@ -62,26 +65,50 @@ public class DS4_LinkedList<T> implements DS4_LinkedList_Interface<T>{
 
     @Override
     public int size() {
+        int diddy = 0;
+        DS4_LinkedList_Node cur = first;
+        while (cur.getNext() != null){
+            cur = cur.getNext();
+            diddy++;
+        }
+        this.size = diddy;
         return size;
     }
 
     @Override
-    public T get(int x) {
+    public Object get(int x) {
+        DS4_LinkedList_Node cur = first;
+        for (int y = 0; y < size; y++) {
+            cur = cur.getNext();
+            if (y == x) {
+                return (Object) cur.getData();
+            }
+        }
         return null;
     }
 
     @Override
     public void add(int x, Object data) {
-
+        DS4_LinkedList_Node thing = new DS4_LinkedList_Node();
+        thing.setData(data);
+        DS4_LinkedList_Node cur = first;
+        for (int y = 0; y < size; y++){
+            cur = cur.getNext();
+            if (y == x){
+                thing.setNext(cur.getNext());
+                cur.setNext (thing);
+            }
+        }
+        size();
     }
 
     @Override
-    public T remove(int x) {
+    public Object remove(int x) {
         return null;
     }
 
     @Override
-    public T set(int x, Object data) {
+    public Object set(int x, Object data) {
         return null;
     }
 
