@@ -3,6 +3,12 @@ public class DS4_LinkedList<Object> implements DS4_LinkedList_Interface<Object>{
     private DS4_LinkedList_Node<Object> last;
     private int size = 0;
 
+    public DS4_LinkedList () {
+        first = new DS4_LinkedList_Node<>();
+        last = new DS4_LinkedList_Node<>();
+        size = 0;
+    }
+
 
     @Override
     public DS4_LinkedList_Node getFirstNode() {
@@ -33,15 +39,22 @@ public class DS4_LinkedList<Object> implements DS4_LinkedList_Interface<Object>{
 
     @Override
     public Object removeLast() {
-        return null;
+        Object stuff = last.getData();
+        last.setData(null);
+        return stuff;
     }
 
     @Override
     public void addFirst(Object data) {
-        DS4_LinkedList_Node skib = new DS4_LinkedList_Node<Object>();
-        skib.setData(data);
-        skib.setNext(first);
-        first = skib;
+        DS4_LinkedList_Node yes = new DS4_LinkedList_Node<Object>();
+        if (first == (null)){
+            first.setData(data);
+        }
+        else {
+            first.setNext(yes);
+            yes.setData(first.getData());
+            first.setData(data);
+        }
         size();
     }
 
@@ -99,7 +112,7 @@ public class DS4_LinkedList<Object> implements DS4_LinkedList_Interface<Object>{
                 cur.setNext (thing);
             }
         }
-        size();
+        size = size();
     }
 
     @Override
@@ -115,5 +128,21 @@ public class DS4_LinkedList<Object> implements DS4_LinkedList_Interface<Object>{
     @Override
     public boolean isEmpty() {
         return false;
+    }
+    public String toString(){
+        String s = "[";
+        DS4_LinkedList_Node<Object> cur = first;
+        for (int x = 0; x < size; x++){
+            if (cur.getData() == null)
+                continue;
+            if (x == size-1){
+                s += cur.getData();
+            }
+            else {
+                s += cur.getData() + ", ";
+            }
+        }
+        s += "]";
+        return s;
     }
 }
