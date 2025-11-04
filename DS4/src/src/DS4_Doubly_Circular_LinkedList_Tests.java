@@ -1,4 +1,4 @@
-/*
+
 import org.junit.Assert;
 import org.junit.Before;
 import org.junit.Test;
@@ -1490,4 +1490,3 @@ public class DS4_Doubly_Circular_LinkedList_Tests {
         }
     }
 }
-*/
