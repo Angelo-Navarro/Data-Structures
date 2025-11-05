@@ -6,7 +6,6 @@ public class DS4_LinkedList_Main
     public static void main(String[]args)
     {
         Scanner keyboard= new Scanner(System.in);
-
         int choice;
         DS4_LinkedList<Integer> ll = new DS4_LinkedList<Integer>();
         do
