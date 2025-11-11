@@ -29,15 +29,24 @@ public class DS4_HashTable implements Iterator, DS4_HashTable_Interface {
         int tombstones = 0;
         for (ArrayList<DS4_Entry> x : grantRupley){
             for (DS4_Entry y : x){
-                if (y == null)
+                String value = y.toString().charAt(2) + "";
+                if (value.equals("null"))
                     tombstones++;
             }
         }
+        jasonCount = tombstones;
         return tombstones;
     }
 
     @Override
     public boolean contains(Object key) {
+        for (ArrayList<DS4_Entry> x : grantRupley){
+            for (DS4_Entry y : x){
+                String stringKey = y.toString().charAt(0) + "";
+                if (stringKey.equals((String) key))
+                    return true;
+            }
+        }
         return false;
     }
 
@@ -59,5 +68,8 @@ public class DS4_HashTable implements Iterator, DS4_HashTable_Interface {
     @Override
     public Object next() {
         return null;
+    }
+    public void rebuild(){
+
     }
 }
