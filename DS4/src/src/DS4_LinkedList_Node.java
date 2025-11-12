@@ -3,7 +3,7 @@ public class DS4_LinkedList_Node<E> {
     private E data;
     private DS4_LinkedList_Node<E> next;
 
-    public DS4_LinkedList_Node()
+    public DS4_LinkedList_Node(E data)
     {
         this.data 	= data;
         next		= null;

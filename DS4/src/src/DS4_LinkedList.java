@@ -8,8 +8,9 @@ public class DS4_LinkedList<T> implements DS4_LinkedList_Interface<T>{
         last = null;
         size = 0;
     }
+
     public DS4_LinkedList (Object yes){
-        DS4_LinkedList_Node<T> yesyesyes = new DS4_LinkedList_Node<>();
+        DS4_LinkedList_Node<T> yesyesyes = new DS4_LinkedList_Node<>((T)yes);
         yesyesyes.setData((T)yes);
         first = yesyesyes;
         last = yesyesyes;
@@ -74,7 +75,7 @@ public class DS4_LinkedList<T> implements DS4_LinkedList_Interface<T>{
 
     @Override
     public void addFirst(Object data) {
-        DS4_LinkedList_Node<T> second = new DS4_LinkedList_Node<>();
+        DS4_LinkedList_Node<T> second = new DS4_LinkedList_Node<>((T)data);
         second.setData((T)data);
         second.setNext(first);
         first = second;
@@ -85,7 +86,7 @@ public class DS4_LinkedList<T> implements DS4_LinkedList_Interface<T>{
 
     @Override
     public void addLast(Object data) {
-        DS4_LinkedList_Node<T> grah = new DS4_LinkedList_Node<>();
+        DS4_LinkedList_Node<T> grah = new DS4_LinkedList_Node<>((T)data);
         grah.setData((T)data);
         if (!isEmpty()) {
             last.setNext(grah);
@@ -129,7 +130,7 @@ public class DS4_LinkedList<T> implements DS4_LinkedList_Interface<T>{
         else if (x == size)
             addLast(data);
         else {
-            DS4_LinkedList_Node<T> added = new DS4_LinkedList_Node<>();
+            DS4_LinkedList_Node<T> added = new DS4_LinkedList_Node<>((T) data);
             added.setData((T)data);
             DS4_LinkedList_Node<T> cur = first;
             for (int y = 0; y < x - 1; y++) {
@@ -151,7 +152,7 @@ public class DS4_LinkedList<T> implements DS4_LinkedList_Interface<T>{
                 last = null;
         }
         else {
-            DS4_LinkedList_Node<T> cur = new DS4_LinkedList_Node<>();
+            DS4_LinkedList_Node<T> cur;
             cur = first;
             for (int y = 0; y < x - 1; y++) {
                 cur = cur.getNext();

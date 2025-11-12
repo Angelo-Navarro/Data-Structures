@@ -6,6 +6,7 @@ public class DS4_HashTable implements Iterator, DS4_HashTable_Interface {
     int bucketLength;
     int loadFactor;
     int bucketNumber;
+
     public DS4_HashTable(int bucketLength, int loadFactor, int bucketNumber){
         this.bucketLength = bucketLength;
         this.loadFactor = loadFactor;
@@ -69,7 +70,10 @@ public class DS4_HashTable implements Iterator, DS4_HashTable_Interface {
     public Object next() {
         return null;
     }
+
     public void rebuild(){
+        bucketNumber *=2;
+        loadFactor *= 2;
 
     }
 }
