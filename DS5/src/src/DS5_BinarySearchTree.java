@@ -1,32 +1,70 @@
 public class DS5_BinarySearchTree <E extends Comparable> implements DS5_BinarySearchTree_Interface<E>{
-    DS5_BinarySearchTree_Node root = null;
+    DS5_BinarySearchTree_Node root;
 
-    public DS5_BinarySearchTree(E data){
-        
+    public DS5_BinarySearchTree(){
+        root  = null;
     }
+    public DS5_BinarySearchTree(E data){
+        DS5_BinarySearchTree_Node grantRupley = new DS5_BinarySearchTree_Node(data);
+        root = grantRupley;
+    }
+
     @Override
     public DS5_BinarySearchTree_Node<E> getRoot() {
-        return null;
+        return root;
     }
 
     @Override
     public String preOrder() {
-        return "";
+        if(root==null)
+            return "[]";
+        return "["+preOrderHelper(root).substring(2)+"]";
+    }
+
+    public String preOrderHelper(DS5_BinarySearchTree_Node<E> temp) {
+        if(temp==null)
+            return "";
+        else
+            return ", "+temp.getData() +
+                    preOrderHelper(temp.getLeft()) +
+                    preOrderHelper(temp.getRight());
     }
 
     @Override
     public String inOrder() {
-        return "";
+        if (root == null)
+            return "[]";
+
+        return "[" + inOrderHelper(root).substring(2) + "]";
+    }
+    public String inOrderHelper(DS5_BinarySearchTree_Node<E> temp){
+        if (temp == null)
+            return "";
+        else{
+            return ", " + inOrderHelper(temp.getLeft()) + temp.getData() + inOrderHelper(temp.getRight());
+        }
     }
 
     @Override
     public String postOrder() {
-        return "";
+        if (root == null){
+            return "[]";
+        }
+        return "[" + postOrderHelper(root).substring(2) + "]";
+
+    }
+    public String postOrderHelper(DS5_BinarySearchTree_Node<E> bubba){
+        if (bubba == null)
+            return "";
+        else
+            return ", " + postOrderHelper(bubba.getLeft()) + preOrderHelper(bubba.getRight()) + bubba.getData();
     }
 
     @Override
     public E minValue() {
-        return null;
+        String listInOrder = inOrder();
+        E min = (E) (Character) listInOrder.toCharArray()[1];
+        return min;
     }
 
     @Override
@@ -71,7 +109,27 @@ public class DS5_BinarySearchTree <E extends Comparable> implements DS5_BinarySe
 
     @Override
     public boolean insert(E data) {
-        return false;
+        DS5_BinarySearchTree_Node<E> insert = new DS5_BinarySearchTree_Node<>(data);
+        if (root == null){
+            root = insert;
+        }
+        else{
+            DS5_BinarySearchTree_Node sure = insertHelper(root, data);
+
+        }
+    }
+    public DS5_BinarySearchTree_Node<E> insertHelper(DS5_BinarySearchTree_Node<E> temp, E data){
+        if (temp.getLeft() == null || temp.getRight() == null){
+            return temp;
+        }
+        else {
+            if ((int) data > (int) temp.getData()){
+                return insertHelper(temp.getRight(), data);
+            }
+            else{
+                return insertHelper(temp.getLeft(), data);
+            }
+        }
     }
 
     @Override
