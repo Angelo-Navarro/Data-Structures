@@ -62,9 +62,10 @@ public class DS5_BinarySearchTree <E extends Comparable> implements DS5_BinarySe
 
     @Override
     public E minValue() {
-        String listInOrder = inOrder();
-        E min = (E) (Character) listInOrder.toCharArray()[1];
-        return min;
+        char min = inOrder().charAt(1);
+        String usableMin = String.valueOf(min);
+        E minValue = (E) usableMin;
+        return minValue;
     }
 
     @Override
@@ -104,6 +105,21 @@ public class DS5_BinarySearchTree <E extends Comparable> implements DS5_BinarySe
 
     @Override
     public boolean contains(E data) {
+        String[] bubba = preOrder().split(", ");
+        for (int x = 0; x < bubba.length; x++){
+            String y = "";
+            if (x == 0){
+                y = bubba[x].substring(1,2);
+            }
+            else if (x == bubba.length-1){
+                y = bubba[x].substring(0,1);
+            }
+            else{
+                y = bubba[x];
+            }
+            if (y == data+"")
+                return true;
+        }
         return false;
     }
 
@@ -112,15 +128,21 @@ public class DS5_BinarySearchTree <E extends Comparable> implements DS5_BinarySe
         DS5_BinarySearchTree_Node<E> insert = new DS5_BinarySearchTree_Node<>(data);
         if (root == null){
             root = insert;
+            return true;
         }
         else{
-            DS5_BinarySearchTree_Node sure = insertHelper(root, data);
-
+            return insertHelper(root, data);
         }
     }
-    public DS5_BinarySearchTree_Node<E> insertHelper(DS5_BinarySearchTree_Node<E> temp, E data){
+    public boolean insertHelper(DS5_BinarySearchTree_Node<E> temp, E data){
+        if (contains(data))
+            return false;
         if (temp.getLeft() == null || temp.getRight() == null){
-            return temp;
+            if (temp.getRight() == null && (int)temp.getData() < (int)data)
+                temp.setRight(new DS5_BinarySearchTree_Node<>(data));
+            else if (temp.getLeft() == null && (int) temp.getData() > (int) data)
+                temp.setLeft(new DS5_BinarySearchTree_Node<>(data));
+            return true;
         }
         else {
             if ((int) data > (int) temp.getData()){
