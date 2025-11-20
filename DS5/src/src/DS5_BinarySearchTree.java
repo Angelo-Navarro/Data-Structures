@@ -41,7 +41,7 @@ public class DS5_BinarySearchTree <E extends Comparable> implements DS5_BinarySe
         if (temp == null)
             return "";
         else{
-            return ", " + inOrderHelper(temp.getLeft()) + temp.getData() + inOrderHelper(temp.getRight());
+            return inOrderHelper(temp.getLeft()) + ", " + temp.getData() + inOrderHelper(temp.getRight());
         }
     }
 
@@ -57,7 +57,7 @@ public class DS5_BinarySearchTree <E extends Comparable> implements DS5_BinarySe
         if (bubba == null)
             return "";
         else
-            return ", " + postOrderHelper(bubba.getLeft()) + preOrderHelper(bubba.getRight()) + bubba.getData();
+            return postOrderHelper(bubba.getLeft()) + preOrderHelper(bubba.getRight()) + ", " + bubba.getData();
     }
 
     @Override
@@ -100,28 +100,26 @@ public class DS5_BinarySearchTree <E extends Comparable> implements DS5_BinarySe
 
     @Override
     public boolean isEmpty() {
-        return false;
+        return root == null;
     }
 
     @Override
     public boolean contains(E data) {
-        String[] bubba = preOrder().split(", ");
-        for (int x = 0; x < bubba.length; x++){
-            String y = "";
-            if (x == 0){
-                y = bubba[x].substring(1,2);
-            }
-            else if (x == bubba.length-1){
-                y = bubba[x].substring(0,1);
-            }
-            else{
-                y = bubba[x];
-            }
-            if (y == data+"")
-                return true;
-        }
-        return false;
+        return containsHelper(root, data);
     }
+    public boolean containsHelper(DS5_BinarySearchTree_Node<E> cur, E data){
+        if (cur == null)
+            return false;
+        if (cur.getData() == data)
+            return true;
+        else{
+            if ((int)data < (int)cur.getData())
+                return containsHelper(cur.getLeft(), data);
+            else
+                return containsHelper(cur.getRight(), data);
+        }
+    }
+
 
     @Override
     public boolean insert(E data) {
@@ -156,6 +154,10 @@ public class DS5_BinarySearchTree <E extends Comparable> implements DS5_BinarySe
 
     @Override
     public boolean remove(E data) {
+        return false;
+    }
+    //work on this
+    public boolean removeHelper(){
         return false;
     }
 }
