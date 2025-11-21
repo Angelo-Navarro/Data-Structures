@@ -70,7 +70,10 @@ public class DS5_BinarySearchTree <E extends Comparable> implements DS5_BinarySe
 
     @Override
     public E maxValue() {
-        return null;
+        char max = inOrder().charAt(inOrder().length()-2);
+        String usableMax = String.valueOf(max);
+        E maxVal = (E) usableMax;
+        return maxVal;
     }
 
     @Override
@@ -90,7 +93,7 @@ public class DS5_BinarySearchTree <E extends Comparable> implements DS5_BinarySe
 
     @Override
     public void clear() {
-
+        root = null;
     }
 
     @Override
@@ -132,14 +135,17 @@ public class DS5_BinarySearchTree <E extends Comparable> implements DS5_BinarySe
             return insertHelper(root, data);
         }
     }
+
     public boolean insertHelper(DS5_BinarySearchTree_Node<E> temp, E data){
         if (contains(data))
             return false;
-        if (temp.getLeft() == null || temp.getRight() == null){
-            if (temp.getRight() == null && (int)temp.getData() < (int)data)
+        if ((temp.getLeft() == null && (int) temp.getData() > (int) data) || (temp.getRight() == null && (int)temp.getData() < (int)data)){
+            if (temp.getRight() == null && (int)temp.getData() < (int)data) {
                 temp.setRight(new DS5_BinarySearchTree_Node<>(data));
-            else if (temp.getLeft() == null && (int) temp.getData() > (int) data)
+            }
+            else if (temp.getLeft() == null && (int) temp.getData() > (int) data) {
                 temp.setLeft(new DS5_BinarySearchTree_Node<>(data));
+            }
             return true;
         }
         else {
