@@ -78,7 +78,23 @@ public class DS5_BinarySearchTree <E extends Comparable> implements DS5_BinarySe
 
     @Override
     public int nodeDepth(E value) {
-        return 0;
+        if (!contains(value))
+            return -1;
+        else{
+            return nodeDepthHelper(root, value, 0);
+        }
+    }
+    public int nodeDepthHelper (DS5_BinarySearchTree_Node<E> cur, E data, int count){
+        if (cur.getData() == data)
+            return count;
+        else{
+            if ((int) cur.getData() > (int)data){
+                return nodeDepthHelper(cur.getRight(), data, count++);
+            }
+            else{
+                return nodeDepthHelper(cur.getLeft(), data, count++);
+            }
+        }
     }
 
     @Override
@@ -98,7 +114,12 @@ public class DS5_BinarySearchTree <E extends Comparable> implements DS5_BinarySe
 
     @Override
     public int size() {
-        return 0;
+        if (isEmpty())
+            return 0;
+        else {
+            String[] parts = inOrder().split(",");
+            return parts.length;
+        }
     }
 
     @Override
