@@ -34,7 +34,6 @@ public class DS5_BinarySearchTree <E extends Comparable> implements DS5_BinarySe
     public String inOrder() {
         if (root == null)
             return "[]";
-
         return "[" + inOrderHelper(root).substring(2) + "]";
     }
     public String inOrderHelper(DS5_BinarySearchTree_Node<E> temp){
@@ -60,21 +59,26 @@ public class DS5_BinarySearchTree <E extends Comparable> implements DS5_BinarySe
             return postOrderHelper(bubba.getLeft()) + preOrderHelper(bubba.getRight()) + ", " + bubba.getData();
     }
 
-    //work on this you're WRONG!!!!
     @Override
     public E minValue() {
-        char min = inOrder().charAt(1);
-        String usableMin = String.valueOf(min);
-        E minValue = (E) usableMin;
-        return minValue;
+        return minHelper(root).getData();
+    }
+    public DS5_BinarySearchTree_Node<E> minHelper(DS5_BinarySearchTree_Node<E> cur){
+        if (cur.getLeft() == null)
+            return cur;
+        else
+            return minHelper(cur.getLeft());
     }
 
     @Override
     public E maxValue() {
-        char max = inOrder().charAt(inOrder().length()-2);
-        String usableMax = String.valueOf(max);
-        E maxVal = (E) usableMax;
-        return maxVal;
+        return maxHelper(root).getData();
+    }
+    public DS5_BinarySearchTree_Node<E> maxHelper(DS5_BinarySearchTree_Node<E> cur){
+        if (cur.getRight() == null)
+            return cur;
+        else
+            return maxHelper(cur.getRight());
     }
 
     @Override
@@ -182,11 +186,16 @@ public class DS5_BinarySearchTree <E extends Comparable> implements DS5_BinarySe
 
     @Override
     public boolean remove(E data) {
-        return false;
+        return removeHelper (root, data);
     }
-    //work on this
     public boolean removeHelper(DS5_BinarySearchTree_Node<E> cur, E data) {
-        if (cur.getLeft().getData() == data || cur.getRight().getData() == data){
+        if (cur == null) //made it to the end
+            return false;
+        if (root.getData() == data) { //if it's a root
+            root = null;
+            return true;
+        }
+        if ((cur.getLeft() != null && cur.getLeft().getData() == data)|| (cur.getRight() != null && cur.getRight().getData() == data)){
             DS5_BinarySearchTree_Node<E> yeah;
             boolean LR = true;
             if (cur.getLeft().getData() == data) {
@@ -197,17 +206,32 @@ public class DS5_BinarySearchTree <E extends Comparable> implements DS5_BinarySe
                 yeah = cur.getRight();
                 LR = false;
             }
-            if (yeah.getLeft() == null && yeah.getRight() == null){
+            if (yeah.getLeft() == null && yeah.getRight() == null){ // if it has no kids
                 if (LR)
                     cur.setLeft(null);
                 else
                     cur.setRight(null);
             }
+            if (yeah.getLeft() != null && yeah.getRight() == null){ //if it only has a left kid
+                yeah.setData(yeah.getLeft().getData());
+                yeah.setLeft(null);
+            }
+            if (yeah.getRight() != null && yeah.getLeft() == null){ //if it only has a right kid
+                yeah.setData(yeah.getRight().getData());
+                yeah.setRight(null);
+            }
+            if (yeah.getLeft() != null && yeah.getRight() != null){ //2 kids
+                DS5_BinarySearchTree_Node<E> node = minHelper(yeah.getRight());
+                yeah.setData(node.getData());
+                removeHelper(node, node.getData());
+            }
             return true;
         }
         else{
             if ((int) data < (int)cur.getData())
-                return
+                return removeHelper(cur.getLeft(), data);
+            else
+                return removeHelper (cur.getRight(), data);
         }
     }
 }

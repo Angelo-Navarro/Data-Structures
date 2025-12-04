@@ -76,7 +76,7 @@ public class DS5_BinarySearchTree_Main {
             }
             else if(choice==9)
             {
-                System.out.println("The result of your minValue call is "+tree.maxValue()+".");
+                System.out.println("The result of your maxValue call is "+tree.maxValue()+".");
             }
             else if(choice==10)
             {
