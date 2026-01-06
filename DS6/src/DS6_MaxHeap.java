@@ -37,12 +37,10 @@ public class DS6_MaxHeap<E extends Comparable> implements DS6_HeapInterface<E> {
             int right = 2 * index + 2;
             int largest = index;
 
-            if (left < dog.size() &&
-                    dog.get(left).compareTo(dog.get(largest)) > 0) {
+            if (left < dog.size() && dog.get(left).compareTo(dog.get(largest)) > 0) {
                 largest = left;
             }
-            if (right < dog.size() &&
-                    dog.get(right).compareTo(dog.get(largest)) > 0) {
+            if (right < dog.size() && dog.get(right).compareTo(dog.get(largest)) > 0) {
                 largest = right;
             }
             if (largest == index) {
