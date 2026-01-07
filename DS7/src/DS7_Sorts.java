@@ -6,9 +6,9 @@ public class DS7_Sorts {
                 if (list[y] < list[minIndex])
                     minIndex = y;
             }
-            int placeHold = minIndex;
-            minIndex = x;
-            x = placeHold;
+            int placeHold = list[minIndex];
+            list[minIndex] = list[x];
+            list[x] = placeHold;
         }
     }
     public static void insertionSort(int[] list){
@@ -22,7 +22,31 @@ public class DS7_Sorts {
             list[j] = temp;
         }
     }
+    public static int [] tempData; //not sure
     public static void mergeSort (int[] data, int from, int to){
+        if (tempData == null || tempData.length != data.length){
+            tempData = new int[data.length];
+        }
+        if (to == from)
+            return;
+        int middle = (from+to)/2;
+        mergeSort(data, from, middle);
+        mergeSort(data, middle+1,to);
+        int i = from;
+        int j = middle+1;
+        int k = from;
+        while (i <= middle && j <= to){
+            if (data[i] < data[j])
+                tempData[k++] = data[i++];
+            else
+                tempData[k++] = data[j++];
+        }
+        while (i <= middle)
+            tempData[k++] = data[i++];
+        while (j<= to)
+            tempData[k++] = data[j++];
+        for(k = from; k <= to; k++)
+            data[k] = tempData[k];
 
     }
     public static void quickSort(int[] data, int from, int to){
@@ -38,23 +62,23 @@ public class DS7_Sorts {
             else if (data[i] >= data[p])
                 j--;
             else{
-                int placeHold = i;
-                i = j;
-                j = placeHold;
+                int placeHold = data[i];
+                data[i] = data[j];
+                data[j] = placeHold;
                 i++;
                 j--;
             }
         }
         if (p < j){
-            int george = j;
-            j = p;
-            p = george;
+            int george = data[j];
+            data[j] = data[p];
+            data[p] = george;
             p = j;
         }
         else if (p > i){
-            int harold = i;
-            i = p;
-            p = harold;
+            int harold = data[i];
+            data[i] = data[p];
+            data[p] = harold;
             p = i;
         }
         quickSort(data, from, p-1);
