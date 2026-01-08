@@ -57,10 +57,12 @@ public class DS7_Sorts {
         int i = from;
         int j = to;
         while (i <= j){
-            if (data[i] <= data[p])
+            if (data[i] <= data[p]) {
                 i++;
-            else if (data[i] >= data[p])
+            }
+            else if (data[j] >= data[p]) {
                 j--;
+            }
             else{
                 int placeHold = data[i];
                 data[i] = data[j];
