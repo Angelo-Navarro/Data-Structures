@@ -22,7 +22,7 @@ public class DS7_Sorts {
             list[j] = temp;
         }
     }
-    public static int [] tempData; //not sure
+    public static int [] tempData;
     public static void mergeSort (int[] data, int from, int to){
         if (tempData == null || tempData.length != data.length){
             tempData = new int[data.length];
