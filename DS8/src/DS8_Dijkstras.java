@@ -1,5 +1,4 @@
 import java.util.ArrayList;
-import java.awt.Point;
 import java.util.Collections;
 public class DS8_Dijkstras {
     public static int dijkstras_Weighted (String[] edges, String vertices, char start, char end){
@@ -14,41 +13,41 @@ public class DS8_Dijkstras {
         }
         Collections.sort(sorted);
         while (!sorted.isEmpty()){
-            DS8_Weighted_Node cur = sorted.remove(0);
-            if (cur.equals(end)) {
-                return cur.getDistance();
+            DS8_Weighted_Node node = sorted.remove(0);
+            if (node.getLocation() == (end)) {
+                return node.getDistance();
             }
-            if (cur.equals(Integer.MAX_VALUE)) {
+            if (node.getDistance() == (Integer.MAX_VALUE)) {
                 break;
             }
             for (int x =0; x < edges.length; x++){
-                if (edges[x].contains(cur.getLocation() + "")){ //if it contains
-                    if (edges[x].charAt(0) == cur.getLocation()){ //if it can advance
+                if (edges[x].contains(node.getLocation() + "")){ //if it contains
+                    if (edges[x].charAt(0) == node.getLocation()){ //if it can advance
                         char iFoundYou = edges[x].charAt(1);
-                        DS8_Weighted_Node yesyesyes = null;
-                        for (DS8_Weighted_Node y : sorted){
+                        ArrayList<DS8_Weighted_Node> adjacent = new ArrayList<>();
+                        for (DS8_Weighted_Node y : sorted){ //finds every adjacent
                             if (y.getLocation() == iFoundYou)
-                                yesyesyes = y;
+                                adjacent.add(new DS8_Weighted_Node(y.getLocation(), y.getDistance()));
                         }
-                        int distance = cur.getDistance() + Integer.parseInt(edges[x].charAt(2) + "");
-                        assert yesyesyes != null;
-                        if (distance < yesyesyes.getDistance())
-                            yesyesyes.setDistance(distance);
+                        for (int i = 0; i < adjacent.size(); i++){ //for each adjacent
+                            String edge = node.getLocation() + "" + adjacent.get(i).getLocation();
+                            int edgeCost = 0;
+                            for (String g : edges){
+                                if (g.substring(0,2).equals(edge)){}
+                                edgeCost = Integer.parseInt(g.substring(2));
+                            }
+                            int distance = adjacent.get(i).getDistance() + edgeCost;
+                            if (distance < adjacent.get(i).getDistance())
+                                adjacent.get(i).setDistance(distance);
+                        }
                     }
                 }
             }
-//            for (int x = 0; x < sorted.size(); x++){
-//                for (String s : edges){
-//                    if (s.contains(sorted.get(x).getLocation() + "")){ //if it's adjacent
-//
-//                        int distance = sorted.get(x).getDistance() + //edge cost?
-//                        if (distance < sorted.get(x).getDistance())
-//                            sorted.get(x).setDistance(distance);
-//                    }
-//                }
-//            }
             Collections.sort(sorted);
         }
         return -1;
+    }
+    public static int dijkstras_Topographical (char[][] grid, ArrayList<DS8_TerrainCost> travelCosts){
+    return -1;
     }
 }
