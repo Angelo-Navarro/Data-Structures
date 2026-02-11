@@ -122,7 +122,6 @@ public class Player extends entity{
                 break;
         }
         //extra thing that inserts bounds and makes it so it goes to the other side of bounds
-
         if (x < 0 || x > 768){
             if (x < 0)
                 x = 768;
