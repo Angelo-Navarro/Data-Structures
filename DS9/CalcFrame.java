@@ -92,11 +92,18 @@ public class CalcFrame extends JFrame{
         add.addActionListener(e -> clicked(add.getText()));
     }
     public void clicked (String s){
+        txtOperation.setBounds(0,0,40,40);
+        if (s.equals("+"))
+            txtOperation.setText("+");
         if("+--/+/*C=".contains(s)){
             if (s.equals("C"))
                 txtOperand1.setText("");
+            if ("+-/*".contains(s)){
+                txtOperation.setText(s);
+            }
         } else {
             txtOperand1.setText(txtOperand1.getText() + s);
         }
+        txtOperation.setVisible(true);
     }
 }
