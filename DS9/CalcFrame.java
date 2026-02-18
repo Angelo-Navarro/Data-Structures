@@ -164,19 +164,19 @@ public class CalcFrame extends JFrame{
     public String maths (String operand1, String operand2, String operator){
         double operandOne = Double.parseDouble(operand1);
         double operandTwo = Double.parseDouble(operand2);
-        double product = Double.MAX_VALUE;
+        String product = "";
         if (operator.equals("+")){
-            product = operandTwo + operandOne;
+            product = operandTwo + operandOne + "";
         }
         if (operator.equals("-")){
-            product = operandTwo - operandOne;
+            product = operandTwo - operandOne + "";
         }
         if (operator.equals("/")){
-            product = operandTwo/operandOne;
+            product = operandTwo/operandOne + "";
         }
         if (operator.equals("*")){
-            product = operandTwo*operandOne;
+            product = operandTwo*operandOne + "";
         }
-        return product + "";
+        return product;
     }
 }
