@@ -27,9 +27,8 @@ public class CalcFrame extends JFrame{
     public CalcFrame(){
         super("Calculator");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        setSize(400,400);
-        setVisible(true);
         setLayout(null);
+        setSize(400,400);
 
         txtOperand1.setBounds(35,40,300,40);
         txtOperand1.setEditable(false);
@@ -116,9 +115,10 @@ public class CalcFrame extends JFrame{
         decimal.setBounds(90,85,50,50);
         add(decimal);
         decimal.addActionListener(e -> clicked(decimal.getText()));
+        setVisible(true);
     }
     public void clicked (String s){
-        if (s.equals("-/+") && !txtOperand1.getText().contains("-/+")){
+        if (s.equals("-/+") && !txtOperand1.getText().contains("-/+") && !txtOperand1.getText().equals(".") && !txtOperand1.getText().isEmpty()){
             if(txtOperand1.getText().charAt(0) == '-'){
                 txtOperand1.setText(txtOperand1.getText().substring(1));
             }
@@ -127,6 +127,9 @@ public class CalcFrame extends JFrame{
             }
         }
         if("+-/*C=".contains(s)){
+            if (txtOperand1.getText().equals(".")){
+                txtOperand1.setText("0");
+            }
             if (s.equals("C")) {
                 txtOperand1.setText("");
                 txtOperand2.setText("");
@@ -164,6 +167,9 @@ public class CalcFrame extends JFrame{
     public String maths (String operand1, String operand2, String operator){
         double operandOne = Double.parseDouble(operand1);
         double operandTwo = Double.parseDouble(operand2);
+        if (operandOne == 0){
+            return "Cannot divide by zero, please clear";
+        }
         String product = "";
         if (operator.equals("+")){
             product = operandTwo + operandOne + "";
