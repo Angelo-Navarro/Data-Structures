@@ -46,8 +46,16 @@ public class finalCalc extends JFrame {
         add(txt_FinalWeight);
         txt_DesiredGrade.setBounds(175,150,150,30);
         add(txt_DesiredGrade);
-        
-
+        lbl_term1.setBounds(20,250,200,30);
+        add(lbl_term1);
+        lbl_term2.setBounds(20,290,200,30);
+        add(lbl_term2);
+        lbl_term3.setBounds(20,330,200,30);
+        add(lbl_term3);
+        lbl_term4.setBounds(20,370,200,30);
+        add(lbl_term4);
+        lbl_term5.setBounds(20,410,200,30);
+        add(lbl_term5);
 
 
         setVisible(true);
