@@ -2,7 +2,7 @@ package FinalCalc;
 import javax.swing.*;
 import java.text.NumberFormat;
 import java.util.ArrayList;
-public class finalCalc extends JFrame {
+public class finalCalc extends JFrame { //fix yo letter numbers without using AI like jason zhao because he used AI really bad its not ok man!
     private JLabel lbl_TotalWeight = new JLabel("Total Term Weight:");
     private JFormattedTextField txt_TotalWeight = new JFormattedTextField(java.text.NumberFormat.getIntegerInstance());
     private JLabel lbl_FinalWeight = new JLabel("Final Weight:");
@@ -104,6 +104,7 @@ public class finalCalc extends JFrame {
         setVisible(true);
     }
     public void clicked(int codeNum){
+        boolean safe  = true;
         if (codeNum == 1){ //clear
             for (JTextField j : terms){
                 j.setText("");
@@ -121,9 +122,10 @@ public class finalCalc extends JFrame {
                     error3Msg.setBounds(0,50,200,100);
                     error3.add(error3Msg);
                     error3.setVisible(true);
+                    safe = false;
                     break;
                 }
-                if (!j.getText().matches("\\d+")){ //if letter
+                if (!j.getText().contains(",") && !j.getText().matches("\\d+")){ //if letter
                     JFrame error = new JFrame();
                     error.setName("error!");
                     error.setSize(200,200);
@@ -132,20 +134,22 @@ public class finalCalc extends JFrame {
                     errorMsg.setHorizontalAlignment(0);
                     error.add(errorMsg);
                     error.setVisible(true);
+                    safe = false;
                     break;
                 }
-                if (Integer.parseInt(j.getText()) > 100){ //if >100
+                if (j.getText().contains(",") || Integer.parseInt(j.getText()) > 100){ //if >100
                     JFrame error2 = new JFrame("error!");
                     error2.setSize(200,200);
-                    JLabel errorMsg2 = new JLabel("#'s MUST BE < 100");
+                    JLabel errorMsg2 = new JLabel("#'s MUST BE <= 100");
                     errorMsg2.setBounds(0,50,200,100);
                     errorMsg2.setHorizontalAlignment(0);
                     error2.add(errorMsg2);
                     error2.setVisible(true);
+                    safe = false;
                     break;
                 }
             }
-            if (Integer.parseInt(txt_TotalWeight.getText()) + Integer.parseInt(txt_FinalWeight.getText()) != 100){
+            if (safe && Integer.parseInt(txt_TotalWeight.getText()) + Integer.parseInt(txt_FinalWeight.getText()) != 100){
                 JFrame error4 = new JFrame("error4");
                 error4.setSize(200,200);
                 JLabel error4Msg = new JLabel("term+final wt must be = 100");
@@ -153,7 +157,7 @@ public class finalCalc extends JFrame {
                 error4Msg.setHorizontalAlignment(0);
                 error4.add(error4Msg);
                 error4.setVisible(true);
-            }else{
+            }else if (safe){
                 int numEnabled = 0;
                 ArrayList<Integer> termGrades = new ArrayList<>();
                 for (JTextField f : terms){
