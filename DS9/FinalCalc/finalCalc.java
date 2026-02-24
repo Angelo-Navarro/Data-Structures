@@ -23,7 +23,7 @@ public class finalCalc extends JFrame { //fix yo letter numbers without using AI
     private JFormattedTextField txt_term5 = new JFormattedTextField(NumberFormat.getIntegerInstance());
     private JButton calculate = new JButton("Calculate");
     private JButton clear = new JButton("Clear");
-    private ArrayList<JTextField> terms = new ArrayList<>();
+    private ArrayList<JFormattedTextField> terms = new ArrayList<>();
     private ArrayList<JTextField> allTextFields = new ArrayList<>();
     private JLabel talkie = new JLabel("Calculate grade required on final");
     private JLabel answer = new JLabel("");
@@ -106,8 +106,8 @@ public class finalCalc extends JFrame { //fix yo letter numbers without using AI
     public void clicked(int codeNum){
         boolean safe  = true;
         if (codeNum == 1){ //clear
-            for (JTextField j : terms){
-                j.setText("");
+            for (JFormattedTextField j : terms){
+                j.setValue(null);
             }
             answer.setText("");
         }else if (codeNum == 2){ //calculate
