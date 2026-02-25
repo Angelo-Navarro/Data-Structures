@@ -24,7 +24,7 @@ public class finalCalc extends JFrame { //fix yo letter numbers without using AI
     private JButton calculate = new JButton("Calculate");
     private JButton clear = new JButton("Clear");
     private ArrayList<JFormattedTextField> terms = new ArrayList<>();
-    private ArrayList<JTextField> allTextFields = new ArrayList<>();
+    private ArrayList<JFormattedTextField> allTextFields = new ArrayList<>();
     private JLabel talkie = new JLabel("Calculate grade required on final");
     private JLabel answer = new JLabel("");
     public finalCalc(){
@@ -111,10 +111,11 @@ public class finalCalc extends JFrame { //fix yo letter numbers without using AI
             }
             answer.setText("");
         }else if (codeNum == 2){ //calculate
-            for (JTextField j : allTextFields){
+            for (JFormattedTextField j : allTextFields){
                 if (!j.isEnabled())
                     continue;
                 if (j.getText().isEmpty()){ //is empty
+                    j.setValue(null);
                     JFrame error3 = new JFrame("error 3");
                     error3.setSize(200,200);
                     JLabel error3Msg = new JLabel("Fill in all required fields");
