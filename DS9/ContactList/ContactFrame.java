@@ -26,8 +26,7 @@ public class ContactFrame extends JFrame {
 
         lbl_contacts.setBounds(20,20,100,20);
         add(lbl_contacts);
-
-
+        
 
     }
 }
