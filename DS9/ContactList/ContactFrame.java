@@ -55,7 +55,7 @@ public class ContactFrame extends JFrame {
 
         scr_contacts = new JScrollPane(list_contacts);
         scr_contacts.setBounds(20,40,120,200);
-        scr_contacts.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_ALWAYS);
+        scr_contacts.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED);
         add(scr_contacts);
 
         list_contacts.addListSelectionListener(e -> selectionChange());
@@ -106,29 +106,21 @@ public class ContactFrame extends JFrame {
     }
     public void loadData(){
         try (BufferedReader reader = new BufferedReader(new FileReader("contacts.txt"))) {
-
             String line;
             while ((line = reader.readLine()) != null) {
-
-                String[] parts = line.split(",", -1); // keep empty values
-
+                String[] parts = line.split(",", -1);
                 Person p = new Person(parts[0], parts[1]);
-
                 if (!parts[2].isEmpty()) {
                     p.setPhoneNum(parts[2]);
                 }
-
                 if (!parts[3].isEmpty()) {
                     p.setAddress(parts[3]);
                 }
-
                 contacts.add(p);
             }
-
             list_contacts.setListData(contacts.toArray(new Person[0]));
-
         } catch (Exception e) {
-            // File won't exist first time — that's fine
+            e.printStackTrace();
         }
     }
     public void dataSave(){
@@ -136,7 +128,6 @@ public class ContactFrame extends JFrame {
             for (Person p : contacts) {
                 out.println(p.getFirstName() + "," + p.getLastName() + "," + (p.getPhoneNum() == null ? "" : p.getPhoneNum()) + "," + (p.getAddress() == null ? "" : p.getAddress()));
             }
-
         } catch (Exception e) {
             e.printStackTrace();
         }
@@ -222,6 +213,7 @@ public class ContactFrame extends JFrame {
                 }
                 person.setPhoneNum(txt_phoneNum.getText());
             }
+            Collections.sort(contacts);
             list_contacts.setListData(contacts.toArray(new Person[0]));
         }
         txt_firstName.setText("");
@@ -239,11 +231,9 @@ public class ContactFrame extends JFrame {
         txt_address.setText("");
     }
     public void newPress(){
-        System.out.print("hi");
-        contacts.clear();
-        list_contacts.setListData(contacts.toArray(new Person[0]));
         txt_firstName.setText("");
         txt_lastName.setText("");
         txt_phoneNum.setText("");
         txt_address.setText("");
+        list_contacts.setSelectedIndex(-1);
     }}

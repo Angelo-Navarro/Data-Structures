@@ -35,7 +35,6 @@ public class Person implements Comparable<Person> {
     public String toString(){
         return lastName + ", " + firstName;
     }
-
     @Override
     public int compareTo(Person other) {
         int lastCompare = this.getLastName()
@@ -44,7 +43,6 @@ public class Person implements Comparable<Person> {
         if (lastCompare != 0) {
             return lastCompare;
         }
-
         return this.getFirstName()
                 .compareToIgnoreCase(other.getFirstName());
     }
