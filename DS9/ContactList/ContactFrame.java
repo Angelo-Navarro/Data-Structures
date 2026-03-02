@@ -101,7 +101,9 @@ public class ContactFrame extends JFrame {
         btn_delete.setEnabled(false);
         btn_delete.setVisible(false);
         add (btn_delete);
+
         loadData();
+
         setVisible(true);
     }
     public void loadData(){
