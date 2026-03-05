@@ -13,6 +13,18 @@ public class creamItem {
         this.scoops = scoops;
         this.price = price;
     }
+    public String getBase(){
+        return base;
+    }
+    public String getToppings(){
+        return toppings;
+    }
+    public String getFlavor(){
+        return flavor;
+    }
+    public String getScoops(){
+        return scoops;
+    }
     public String toString(){
         String s = base + "," + toppings + "," + flavor + "," + scoops + "," + price;
         return s;

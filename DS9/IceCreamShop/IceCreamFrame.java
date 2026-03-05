@@ -27,20 +27,26 @@ public class IceCreamFrame extends JFrame {
     private ButtonGroup baseGroup = new ButtonGroup();
     private ArrayList<String> columns = new ArrayList<>();
     private ArrayList<JCheckBox> toppings = new ArrayList<>();
+    private ArrayList<JRadioButton> bases = new ArrayList<>();
     private JButton add = new JButton("Add");
     private JButton save = new JButton("Save");
     private JButton delete = new JButton("Delete");
-
+    private String [][] table;
+    private ArrayList<creamItem> items = new ArrayList<>();
 
     public IceCreamFrame(){
         super("Ice Cream Shop");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLayout(null);
-        setSize(600,600);
+        setSize(600,700);
         baseGroup.add(rbtn_bowl);
         baseGroup.add(rbtn_waffleBowl);
         baseGroup.add(rbtn_waffleCone);
         baseGroup.add(rbtn_chocoWaffleCone);
+        bases.add(rbtn_bowl);
+        bases.add(rbtn_waffleBowl);
+        bases.add(rbtn_waffleCone);
+        bases.add(rbtn_chocoWaffleCone);
         lbl_bases.setBounds(25,20,100,30);
         add(lbl_bases);
         rbtn_bowl.setBounds(50,50,100,30);
@@ -97,11 +103,12 @@ public class IceCreamFrame extends JFrame {
         columns.add("Toppings");
         columns.add("Cost");
 
-        creamTable = new JTable(new String[0][5], columns.toArray());
+        table = new String[0][5];
+        creamTable = new JTable(table, columns.toArray());
         //update creamrable
         creamPane = new JScrollPane(creamTable);
         creamPane.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED);
-        creamPane.setBounds(260,200,300,350);
+        creamPane.setBounds(25,380,525,275);
         add(creamPane);
 
         add.setBounds(25,300,225,30);
@@ -121,11 +128,79 @@ public class IceCreamFrame extends JFrame {
                 toppingz += c.getText() + ",";
             }
         }
-        creamItem itemAdded = new creamItem(baseGroup.getSelection() + "",toppingz, flavors.getSelectedItem() + "", scoops.getSelectedItem() + "", 1);
-        System.out.print(itemAdded);
+        String base = "";
+        for (JRadioButton r : bases){
+            if (r.isSelected()){
+                base = r.getText();
+                break;
+            }
+        }
+        creamItem itemAdded = new creamItem(base ,toppingz, flavors.getSelectedItem() + "", scoops.getSelectedItem() + "", getPrice(base, toppingz, scoops.getSelectedItem() + ""));
+        items.add(itemAdded);
+        updateTable();
+
+    }
+    public void updateTable(){
+        String [][] goob = new String[items.size()][5];
+        int r = 0;
+        for (creamItem cI : items) {
+            goob[r][0] = cI.getBase();
+            goob[r][1] = cI.getFlavor();
+            goob[r][2] = cI.getScoops();
+            goob[r][3] = cI.getToppings();
+            goob[r][4] = getPrice(cI.getBase(), cI.getToppings(), cI.getScoops()) + "";
+            creamPane.remove(creamTable);
+            creamTable = new JTable(goob, columns.toArray());
+            creamPane.setViewportView(creamTable);
+            creamPane.revalidate();
+            r++;
+        }
     }
     public void deleteClicked(){
 
+    }
+    public double getPrice(String base, String toppings, String scoops){
+        double subTotal = 0;
+        if(base.equals("Bowl (.50)")){
+            subTotal += .50;
+        }
+        if(base.equals("Waffle Bowl (2.00)") || base.equals("Waffle Cone (2.00)")){
+            subTotal += 2.00;
+        }
+        if(base.equals("Chocolate Waffle Cone (3.50)")){
+            subTotal += 3.50;
+        }
+        if (toppings.contains("Chocolate Syrup (.75)")){
+            subTotal += .75;
+        }
+        if(toppings.contains("Caramel Syrup (.75)")){
+            subTotal += .75;
+        }
+        if(toppings.contains("M&M's (1.00)")){
+            subTotal += 1.00;
+        }
+        if(toppings.contains("Oreos (1.00)")){
+            subTotal += 1.00;
+        }
+        if(toppings.contains("Peanut Butter Cup (1.25)")){
+            subTotal += 1.25;
+        }
+        if(toppings.contains("Chocolate Chip (1.00)")){
+            subTotal += 1.00;
+        }
+        if(toppings.contains("Sprinkles (.75)")){
+            subTotal += .75;
+        }
+        if(scoops.equals("1 (3.00)")){
+            subTotal += 3.00;
+        }
+        if(scoops.equals("2 (5.50)")){
+            subTotal += 5.50;
+        }
+        if(scoops.equals("3 (7.00)")){
+            subTotal += 7.00;
+        }
+        return subTotal;
     }
 
 
