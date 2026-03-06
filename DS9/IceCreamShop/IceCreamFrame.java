@@ -1,6 +1,7 @@
 package IceCreamShop;
 
 import javax.swing.*;
+import javax.swing.table.DefaultTableCellRenderer;
 import java.text.DecimalFormat;
 import java.util.ArrayList;
 
@@ -161,6 +162,10 @@ public class IceCreamFrame extends JFrame {
         lbl_orderTable.setBounds(260,350,100,30);
         add(lbl_orderTable);
 
+        txt_tax.setHorizontalAlignment(JTextField.RIGHT);
+        txt_total.setHorizontalAlignment(4);
+        txt_subTotal.setHorizontalAlignment(4);
+
         setVisible(true);
     }
     public void setPrices(){
@@ -245,6 +250,10 @@ public class IceCreamFrame extends JFrame {
             r++;
         }
         creamTable.setModel(new javax.swing.table.DefaultTableModel(goob, columns.toArray()));
+        creamTable.setDragEnabled(false);
+        DefaultTableCellRenderer centerRenderer = new DefaultTableCellRenderer();
+        centerRenderer.setHorizontalAlignment(SwingConstants.RIGHT);
+        creamTable.getColumnModel().getColumn(4).setCellRenderer(centerRenderer);
         setPrices();
     }
     public void deleteClicked(){
@@ -378,9 +387,5 @@ public class IceCreamFrame extends JFrame {
         if(item.getFlavor().equals("Cinnamon")){
             flavors.setSelectedIndex(7);
         }
-
-
     }
-
-
 }
