@@ -2,6 +2,8 @@ package textEditor;
 import javax.swing.*;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
+import java.awt.*;
+import java.util.ArrayList;
 
 public class textFrame extends JFrame {
     private JTabbedPane tabbedPane;
@@ -19,7 +21,6 @@ public class textFrame extends JFrame {
     JMenuItem fontItem = new JMenuItem("Font");
     JMenuItem replaceItem = new JMenuItem("Replace");
     JMenuItem wordCountItem = new JMenuItem("Word Count");
-
 
     public textFrame(){
         super("Text Editor");
@@ -61,12 +62,40 @@ public class textFrame extends JFrame {
         setJMenuBar(menuBar);
     }
     private void fontFrame(){ //work on this
-        JComboBox<String> goob = new JComboBox<>();
-
         JFrame fontChoices = new JFrame();
         fontChoices.setTitle("Fonts");
-        fontChoices.setSize(100,100);
+        fontChoices.setSize(200,200);
+        fontChoices.setLayout(null);
+        fontChoices.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        ArrayList<Font> fonts = new ArrayList<>();
+        JComboBox<String> goob = new JComboBox<>();
+        String[] hello = {"Dialog", "DialogInput", "Monospaced", "Serif", "SansSerif"};
+        goob = new JComboBox<>(hello);
+        Font Dialog = new Font("Dialog", Font.PLAIN, 14);
+        fonts.add(Dialog);
+        Font dialogInput = new Font("DialogInput", Font.PLAIN, 12);
+        fonts.add(dialogInput);
+        Font monoSpaced = new Font(Font.MONOSPACED, Font.PLAIN, 12);
+        fonts.add(monoSpaced);
+        Font serif = new Font("Serif", Font.ITALIC, 18);
+        fonts.add(serif);
+        Font sansSerif = new Font("sansSerif", Font.BOLD, 18);
+        fonts.add(sansSerif);
+        JButton save = new JButton("save");
+        JComboBox<String> finalGoob = goob;
+        save.addActionListener(e -> fontSave(finalGoob, fonts));
+        JButton cancel = new JButton("cancel");
+        cancel.addActionListener(e -> dispose());
+        goob.setBounds(10,10,100,30);
+        fontChoices.add(goob);
 
+        fontChoices.setVisible(true);
+    }
+    private void fontSave(JComboBox cmb, ArrayList<Font> fonts){
+        JTextArea area = getCurrentTextArea();
+        Font selectedFont =fonts.get(cmb.getSelectedIndex());
+        selectedFont = new Font(selectedFont.getName(), selectedFont.getStyle(), ) //fix this or jason dies
+        area.setFont(fonts.get(cmb.getSelectedIndex()));
     }
     private void replace(){
         String find = JOptionPane.showInputDialog("Text to replace:");
@@ -81,15 +110,12 @@ public class textFrame extends JFrame {
         txtArea.setLineWrap(true);
         txtArea.setWrapStyleWord(true);
         txtArea.getDocument().addDocumentListener(new DocumentListener() {
-
             public void insertUpdate(DocumentEvent e) {
                 markUnsaved();
             }
-
             public void removeUpdate(DocumentEvent e) {
                 markUnsaved();
             }
-
             public void changedUpdate(DocumentEvent e) {
                 markUnsaved();
             }
@@ -103,7 +129,6 @@ public class textFrame extends JFrame {
         return (JTextArea) scroll.getViewport().getView();
     }
     private void markUnsaved() {
-
         int index = tabbedPane.getSelectedIndex();
 
         String title = tabbedPane.getTitleAt(index);
