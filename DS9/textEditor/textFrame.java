@@ -2,8 +2,15 @@ package textEditor;
 import javax.swing.*;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
+import javax.swing.filechooser.FileNameExtensionFilter;
 import java.awt.*;
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.io.IOException;
 import java.util.ArrayList;
+import java.util.Scanner;
+import java.io.FileWriter;
+import java.io.PrintWriter;
 
 public class textFrame extends JFrame {
     private JTabbedPane tabbedPane;
@@ -34,12 +41,17 @@ public class textFrame extends JFrame {
     private void createMenus(){
         fileMenu.add(createItem);
         fileMenu.add(openItem);
+        saveItem.setEnabled(false);
         fileMenu.add(saveItem);
+        saveAsItem.setEnabled(false);
         fileMenu.add(saveAsItem);
         fileMenu.add(exitItem);
 
+        fontItem.setEnabled(false);
         editMenu.add(fontItem);
+        replaceItem.setEnabled(false);
         editMenu.add(replaceItem);
+        wordCountItem.setEnabled(false);
         editMenu.add(wordCountItem);
 
         menuBar.add(fileMenu);
@@ -56,46 +68,155 @@ public class textFrame extends JFrame {
             String[] words = text.split("\\s+");
             JOptionPane.showMessageDialog(this, "Word Count: " + words.length);
         });
-        exitItem.addActionListener(e -> dispose());
+        exitItem.addActionListener(e -> exitCheck());
         replaceItem.addActionListener(e -> replace());
         fontItem.addActionListener(e -> fontFrame());
+        openItem.addActionListener(e -> {
+            try {
+                fileManagement(1);
+            } catch (IOException ex) {
+                throw new RuntimeException(ex);
+            }
+        }); //new
+        saveItem.addActionListener(e -> {
+            try {
+                fileManagement(2);
+            } catch (IOException ex) {
+                throw new RuntimeException(ex);
+            }
+        }); //new
+        saveAsItem.addActionListener(e -> {
+            try {
+                fileManagement(3);
+            } catch (IOException ex) {
+                throw new RuntimeException(ex);
+            }
+        }); // new
         setJMenuBar(menuBar);
     }
+    private void exitCheck(){
+        for(int x =0; x < tabbedPane.getTabCount(); x++){
+            if (tabbedPane.getTitleAt(x).endsWith("*")) {
+                int response = JOptionPane.showConfirmDialog(this, "Unsaved data will be lost. Exit anyway?", "Warning", JOptionPane.YES_NO_OPTION);
+                if (response == JOptionPane.YES_OPTION) {
+                    dispose();
+                } else {
+                    return;
+                }
+                break;
+            }
+        }
+        dispose();
+    }
+    private void fileManagement(int choice) throws IOException { //new
+        if (choice == 1) { //open
+            JFileChooser openPicker = new JFileChooser("C:\\Users\\K1635784\\OneDrive - Katy Independent School District\\GitHub\\Data-Structures\\DS9\\Saves");
+            FileNameExtensionFilter fnef = new FileNameExtensionFilter("Text Filter", "txt", "text");
+            openPicker.setFileFilter(fnef);
+            int result = openPicker.showOpenDialog(null);
+            if (result == JFileChooser.APPROVE_OPTION) {
+                File selectedFile = openPicker.getSelectedFile();
+                createTab(selectedFile.getName());
+                Scanner fileScan = new Scanner(selectedFile);
+                String s = "";
+                while (fileScan.hasNextLine()){
+                    s += fileScan.nextLine() + "\n";
+                }
+                getCurrentTextArea().setText(s);
+                yayTheresATabNow();
+            }
+        }
+        else if(choice == 2) { //save
+            String fileName = tabbedPane.getTitleAt(tabbedPane.getSelectedIndex());
+            if (fileName.endsWith("*")) {
+                fileName = fileName.substring(0, fileName.length() - 1);
+            }
+            if (!fileName.endsWith(".txt")) {
+                fileName += ".txt";
+            }
+            String path = "C:\\Users\\K1635784\\OneDrive - Katy Independent School District\\GitHub\\Data-Structures\\DS9\\Saves\\";
+            File file = new File(path + fileName);
+            if (!file.exists()) {
+                file.createNewFile();
+            }
+            try (PrintWriter writer = new PrintWriter(file)) {
+                writer.print(getCurrentTextArea().getText());
+            }
+            String title = tabbedPane.getTitleAt(tabbedPane.getSelectedIndex());
+            if (title.contains("*")) {
+                title = title.substring(0, title.indexOf("*"));
+                tabbedPane.setTitleAt(tabbedPane.getSelectedIndex(), title);
+            }
+        }
+        else if(choice == 3){ //save as
+            JFileChooser savePicker = new JFileChooser("C:\\Users\\K1635784\\OneDrive - Katy Independent School District\\GitHub\\Data-Structures\\DS9\\Saves");
+            FileNameExtensionFilter filter = new FileNameExtensionFilter("Text Files", "txt");
+            savePicker.setFileFilter(filter);
+            int result = savePicker.showSaveDialog(null);
+            if (result == JFileChooser.APPROVE_OPTION) {
+                File file = savePicker.getSelectedFile();
+                if (!file.getName().endsWith(".txt")) {
+                    file = new File(file.getAbsolutePath() + ".txt");
+                }
+                try (PrintWriter writer = new PrintWriter(file)) {
+                    writer.print(getCurrentTextArea().getText());
+                }
+                tabbedPane.setTitleAt(
+                        tabbedPane.getSelectedIndex(),
+                        file.getName()
+                );
+            }
+        }
+    }
+    private JComboBox<String> goob = new JComboBox<>();
+    private JLabel lbl_fontSize = new JLabel("Font Size:");
+    private JLabel lbl_fontSelection = new JLabel("Pick a Font:");
+    private JTextField txt_fontSize = new JTextField();
+    private JFrame fontChoices = new JFrame();
     private void fontFrame(){ //work on this
-        JFrame fontChoices = new JFrame();
+        fontChoices = new JFrame();
         fontChoices.setTitle("Fonts");
-        fontChoices.setSize(200,200);
+        fontChoices.setSize(200,400);
         fontChoices.setLayout(null);
         fontChoices.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         ArrayList<Font> fonts = new ArrayList<>();
-        JComboBox<String> goob = new JComboBox<>();
         String[] hello = {"Dialog", "DialogInput", "Monospaced", "Serif", "SansSerif"};
         goob = new JComboBox<>(hello);
         Font Dialog = new Font("Dialog", Font.PLAIN, 14);
         fonts.add(Dialog);
         Font dialogInput = new Font("DialogInput", Font.PLAIN, 12);
         fonts.add(dialogInput);
-        Font monoSpaced = new Font(Font.MONOSPACED, Font.PLAIN, 12);
+        Font monoSpaced = new Font(Font.MONOSPACED, Font.BOLD, 10);
         fonts.add(monoSpaced);
         Font serif = new Font("Serif", Font.ITALIC, 18);
         fonts.add(serif);
         Font sansSerif = new Font("sansSerif", Font.BOLD, 18);
         fonts.add(sansSerif);
         JButton save = new JButton("save");
-        JComboBox<String> finalGoob = goob;
-        save.addActionListener(e -> fontSave(finalGoob, fonts));
+        save.addActionListener(e -> fontSave(fonts));
         JButton cancel = new JButton("cancel");
-        cancel.addActionListener(e -> dispose());
-        goob.setBounds(10,10,100,30);
+        cancel.addActionListener(e -> fontChoices.dispose());
+        goob.setBounds(10,50,100,30);
         fontChoices.add(goob);
+        lbl_fontSelection.setBounds(10,10,100,30);
+        fontChoices.add(lbl_fontSelection);
+        lbl_fontSize.setBounds(10,90,100,30);
+        fontChoices.add(lbl_fontSize);
+        txt_fontSize.setBounds(10,130,100,30);
+        fontChoices.add(txt_fontSize);
+        save.setBounds(10,170,100,30);
+        fontChoices.add(save);
+        cancel.setBounds(10,210,100,30);
+        fontChoices.add(cancel);
 
         fontChoices.setVisible(true);
     }
-    private void fontSave(JComboBox cmb, ArrayList<Font> fonts){
+    private void fontSave(ArrayList<Font> fonts){
         JTextArea area = getCurrentTextArea();
-        Font selectedFont =fonts.get(cmb.getSelectedIndex());
-        selectedFont = new Font(selectedFont.getName(), selectedFont.getStyle(), ) //fix this or jason dies
-        area.setFont(fonts.get(cmb.getSelectedIndex()));
+        Font selectedFont =fonts.get(goob.getSelectedIndex());
+        selectedFont = new Font(selectedFont.getName(), selectedFont.getStyle(), Integer.parseInt(txt_fontSize.getText())); //fix this or jason dies
+        area.setFont(selectedFont);
+        fontChoices.dispose();
     }
     private void replace(){
         String find = JOptionPane.showInputDialog("Text to replace:");
@@ -123,6 +244,7 @@ public class textFrame extends JFrame {
         JScrollPane scrPane = new JScrollPane(txtArea);
         scrPane.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED);
         tabbedPane.addTab(name, scrPane);
+        yayTheresATabNow();
     }
     private JTextArea getCurrentTextArea() {
         JScrollPane scroll = (JScrollPane) tabbedPane.getSelectedComponent();
@@ -130,12 +252,17 @@ public class textFrame extends JFrame {
     }
     private void markUnsaved() {
         int index = tabbedPane.getSelectedIndex();
-
         String title = tabbedPane.getTitleAt(index);
-
         if(!title.endsWith("*")) {
             tabbedPane.setTitleAt(index, title + "*");
         }
+    }
+    private void yayTheresATabNow(){
+        saveItem.setEnabled(true);
+        saveAsItem.setEnabled(true);
+        fontItem.setEnabled(true);
+        replaceItem.setEnabled(true);
+        wordCountItem.setEnabled(true);
     }
 
 }
