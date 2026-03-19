@@ -32,7 +32,7 @@ public class textFrame extends JFrame {
     public textFrame(){
         super("Text Editor");
         setSize(800,600);
-        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
         tabbedPane = new JTabbedPane();
         add(tabbedPane);
         createMenus();
@@ -119,10 +119,42 @@ public class textFrame extends JFrame {
                 createTab(selectedFile.getName());
                 Scanner fileScan = new Scanner(selectedFile);
                 String s = "";
+                String fontName = fileScan.nextLine();
+                String fontSize = fileScan.nextLine();
                 while (fileScan.hasNextLine()){
                     s += fileScan.nextLine() + "\n";
                 }
                 getCurrentTextArea().setText(s);
+                int index =-1;
+                if (fontName.equals("Dialog")){
+                    index = 0;
+                } if (fontName.equals("DialogInput")){
+                    index = 1;
+                } if (fontName.equals( "Monospaced")){
+                    index = 2;
+                } if (fontName.equals("Serif")){
+                    index = 3;
+                } if (fontName.equals("SansSerif")){
+                    index = 4;
+                }
+                ArrayList<Font> fonts = new ArrayList<>();
+                String[] hello = {"Dialog", "DialogInput", "Monospaced", "Serif", "SansSerif"};
+                goob = new JComboBox<>(hello);
+                Font Dialog = new Font("Dialog", Font.PLAIN, 14);
+                fonts.add(Dialog);
+                Font dialogInput = new Font("DialogInput", Font.PLAIN, 12);
+                fonts.add(dialogInput);
+                Font monoSpaced = new Font("Monospaced", Font.BOLD, 10);
+                fonts.add(monoSpaced);
+                Font serif = new Font("Serif", Font.ITALIC, 18);
+                fonts.add(serif);
+                Font sansSerif = new Font("SansSerif", Font.BOLD, 18);
+                fonts.add(sansSerif);
+                goob.setSelectedItem(hello[index]);
+                txt_fontSize.setText(fontSize);
+                System.out.print(goob.getSelectedItem());
+                //tabbedPane.setSelectedIndex(tabbedPane.getTabCount());
+                fontSave(fonts);
                 yayTheresATabNow();
             }
         }
@@ -140,6 +172,8 @@ public class textFrame extends JFrame {
                 file.createNewFile();
             }
             try (PrintWriter writer = new PrintWriter(file)) {
+                writer.println(goob.getSelectedItem());
+                writer.println(fontSizeSaver);
                 writer.print(getCurrentTextArea().getText());
             }
             String title = tabbedPane.getTitleAt(tabbedPane.getSelectedIndex());
@@ -159,12 +193,11 @@ public class textFrame extends JFrame {
                     file = new File(file.getAbsolutePath() + ".txt");
                 }
                 try (PrintWriter writer = new PrintWriter(file)) {
+                    writer.println(goob.getSelectedItem());
+                    writer.println(fontSizeSaver);
                     writer.print(getCurrentTextArea().getText());
                 }
-                tabbedPane.setTitleAt(
-                        tabbedPane.getSelectedIndex(),
-                        file.getName()
-                );
+                tabbedPane.setTitleAt(tabbedPane.getSelectedIndex(), file.getName());
             }
         }
     }
@@ -173,6 +206,7 @@ public class textFrame extends JFrame {
     private JLabel lbl_fontSelection = new JLabel("Pick a Font:");
     private JTextField txt_fontSize = new JTextField();
     private JFrame fontChoices = new JFrame();
+    private String fontSizeSaver = "";
     private void fontFrame(){ //work on this
         fontChoices = new JFrame();
         fontChoices.setTitle("Fonts");
@@ -186,11 +220,11 @@ public class textFrame extends JFrame {
         fonts.add(Dialog);
         Font dialogInput = new Font("DialogInput", Font.PLAIN, 12);
         fonts.add(dialogInput);
-        Font monoSpaced = new Font(Font.MONOSPACED, Font.BOLD, 10);
+        Font monoSpaced = new Font("Monospaced", Font.BOLD, 10);
         fonts.add(monoSpaced);
         Font serif = new Font("Serif", Font.ITALIC, 18);
         fonts.add(serif);
-        Font sansSerif = new Font("sansSerif", Font.BOLD, 18);
+        Font sansSerif = new Font("SansSerif", Font.BOLD, 18);
         fonts.add(sansSerif);
         JButton save = new JButton("save");
         save.addActionListener(e -> fontSave(fonts));
@@ -213,6 +247,7 @@ public class textFrame extends JFrame {
     }
     private void fontSave(ArrayList<Font> fonts){
         JTextArea area = getCurrentTextArea();
+        fontSizeSaver = txt_fontSize.getText();
         Font selectedFont =fonts.get(goob.getSelectedIndex());
         selectedFont = new Font(selectedFont.getName(), selectedFont.getStyle(), Integer.parseInt(txt_fontSize.getText())); //fix this or jason dies
         area.setFont(selectedFont);
