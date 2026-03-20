@@ -56,7 +56,7 @@ public class textFrame extends JFrame {
 
         menuBar.add(fileMenu);
         menuBar.add(editMenu);
-
+       // createItem.addActionListener(e -> createTab(""));
         createItem.addActionListener(e -> createTab("Unnamed" + (tabbedPane.getTabCount()+1)));
         wordCountItem.addActionListener(e -> {
             JTextArea area = getCurrentTextArea();
@@ -262,6 +262,14 @@ public class textFrame extends JFrame {
         area.setText(text);
     }
     private void createTab(String name){
+        /*if (s.isBlank()) {
+            File fileForCheck = new File("C:\\Users\\K1635784\\OneDrive - Katy Independent School District\\GitHub\\Data-Structures\\DS9\\Saves\\Unnamed" + (tabbedPane.getTabCount() + 1) + ".txt");
+            int n = 1;
+            if (fileForCheck.exists()) {
+                n += Integer.parseInt(fileForCheck.getName().charAt(7) + "");
+            }
+            name = "Unnamed" + (tabbedPane.getTabCount() + n);
+        }*/
         JTextArea txtArea = new JTextArea();
         txtArea.setLineWrap(true);
         txtArea.setWrapStyleWord(true);
@@ -279,6 +287,7 @@ public class textFrame extends JFrame {
         JScrollPane scrPane = new JScrollPane(txtArea);
         scrPane.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED);
         tabbedPane.addTab(name, scrPane);
+        tabbedPane.setSelectedIndex(tabbedPane.getTabCount()-1);
         yayTheresATabNow();
     }
     private JTextArea getCurrentTextArea() {
