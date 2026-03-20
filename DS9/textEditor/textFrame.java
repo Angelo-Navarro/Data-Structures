@@ -56,8 +56,8 @@ public class textFrame extends JFrame {
 
         menuBar.add(fileMenu);
         menuBar.add(editMenu);
-       // createItem.addActionListener(e -> createTab(""));
-        createItem.addActionListener(e -> createTab("Unnamed" + (tabbedPane.getTabCount()+1)));
+        createItem.addActionListener(e -> createTab(""));
+        //createItem.addActionListener(e -> createTab("Unnamed" + (tabbedPane.getTabCount()+1)));
         wordCountItem.addActionListener(e -> {
             JTextArea area = getCurrentTextArea();
             String text = area.getText().trim();
@@ -252,6 +252,7 @@ public class textFrame extends JFrame {
         selectedFont = new Font(selectedFont.getName(), selectedFont.getStyle(), Integer.parseInt(txt_fontSize.getText())); //fix this or jason dies
         area.setFont(selectedFont);
         fontChoices.dispose();
+        markUnsaved();
     }
     private void replace(){
         String find = JOptionPane.showInputDialog("Text to replace:");
@@ -262,14 +263,14 @@ public class textFrame extends JFrame {
         area.setText(text);
     }
     private void createTab(String name){
-        /*if (s.isBlank()) {
+        if (name.isBlank()) { //unnamed
             File fileForCheck = new File("C:\\Users\\K1635784\\OneDrive - Katy Independent School District\\GitHub\\Data-Structures\\DS9\\Saves\\Unnamed" + (tabbedPane.getTabCount() + 1) + ".txt");
             int n = 1;
             if (fileForCheck.exists()) {
                 n += Integer.parseInt(fileForCheck.getName().charAt(7) + "");
             }
             name = "Unnamed" + (tabbedPane.getTabCount() + n);
-        }*/
+        }
         JTextArea txtArea = new JTextArea();
         txtArea.setLineWrap(true);
         txtArea.setWrapStyleWord(true);
