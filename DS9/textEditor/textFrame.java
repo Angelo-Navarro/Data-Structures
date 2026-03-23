@@ -150,8 +150,12 @@ public class textFrame extends JFrame {
                 fonts.add(serif);
                 Font sansSerif = new Font("SansSerif", Font.BOLD, 18);
                 fonts.add(sansSerif);
-                goob.setSelectedItem(hello[index]);
-                txt_fontSize.setText(fontSize);
+                if (index != -1) {
+                    goob.setSelectedItem(hello[index]);
+                }
+                if(!fontSize.isBlank()) {
+                    txt_fontSize.setText(fontSize);
+                }
                 System.out.print(goob.getSelectedItem());
                 //tabbedPane.setSelectedIndex(tabbedPane.getTabCount());
                 fontSave(fonts);
@@ -167,6 +171,7 @@ public class textFrame extends JFrame {
                 fileName += ".txt";
             }
             String path = "C:\\Users\\K1635784\\OneDrive - Katy Independent School District\\GitHub\\Data-Structures\\DS9\\Saves\\";
+            //String path = "C:\\Users\\grape\\Documents\\GitHub\\Data-Structures\\DS9\\Saves\\";
             File file = new File(path + fileName);
             if (!file.exists()) {
                 file.createNewFile();
@@ -248,8 +253,14 @@ public class textFrame extends JFrame {
     private void fontSave(ArrayList<Font> fonts){
         JTextArea area = getCurrentTextArea();
         fontSizeSaver = txt_fontSize.getText();
-        Font selectedFont =fonts.get(goob.getSelectedIndex());
-        selectedFont = new Font(selectedFont.getName(), selectedFont.getStyle(), Integer.parseInt(txt_fontSize.getText())); //fix this or jason dies
+        Font selectedFont = fonts.get(goob.getSelectedIndex());
+        int fontSize = -1;
+        if (txt_fontSize.getText().isBlank()){
+            fontSize = 12;
+        }else {
+            fontSize = Integer.parseInt(txt_fontSize.getText());
+        }
+        selectedFont = new Font(selectedFont.getName(), selectedFont.getStyle(), fontSize); //fix this or jason dies
         area.setFont(selectedFont);
         fontChoices.dispose();
         markUnsaved();
