@@ -50,17 +50,30 @@ public class RestaurantFood {
         JButton minusBtn = new JButton("-");
         minusBtn.setBounds(150, 180, 50, 30);
         item.add(minusBtn);
+        minusBtn.setEnabled(false);
         plusBtn.addActionListener(e -> {
+            minusBtn.setEnabled(true);
             quantity++;
             qtyLabel.setText(String.valueOf(quantity));
+            zeroCheck(minusBtn);
         });
         minusBtn.addActionListener(e -> {
-            if (quantity > 0) {
+            if(quantity == 0){
+                minusBtn.setEnabled(false);
+            }
+            else if (quantity > 0) {
+                minusBtn.setEnabled(true);
                 quantity--;
                 qtyLabel.setText(String.valueOf(quantity));
+                zeroCheck(minusBtn);
             }
         });
         return item;
+    }
+    public void zeroCheck(JButton minusBtn){
+        if (quantity == 0){
+            minusBtn.setEnabled(false);
+        }
     }
     public int getQuantity() {
         return quantity;
