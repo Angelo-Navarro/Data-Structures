@@ -1,6 +1,6 @@
 package wumbusWrld;
 
-public class WumbusMain {
+public class Main {
     public static void main (String [] args){
         new WumpusFrame();
     }
