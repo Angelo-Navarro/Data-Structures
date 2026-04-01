@@ -11,7 +11,7 @@ public class WumpusMap {
         createMap();
     }
     public void createMap(){
-        
+
     }
     public int getLadderCol(){
         return ladderC;

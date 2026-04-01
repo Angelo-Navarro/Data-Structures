@@ -66,7 +66,6 @@ public class WumpusSquare {
     }
     public void setVisited(boolean visited){
         this.visited = visited;
-
     }
     public String toString(){
         if(deadWumpus && gold)
