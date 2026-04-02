@@ -11,6 +11,25 @@ public class WumpusMap {
         createMap();
     }
     public void createMap(){
+        grid = new WumpusSquare[][]{{new WumpusSquare(), new WumpusSquare(), new WumpusSquare(), new WumpusSquare(), new WumpusSquare(),new WumpusSquare(),new WumpusSquare(),new WumpusSquare(),new WumpusSquare(),new WumpusSquare()},{new WumpusSquare(), new WumpusSquare(), new WumpusSquare(), new WumpusSquare(), new WumpusSquare(),new WumpusSquare(),new WumpusSquare(),new WumpusSquare(),new WumpusSquare(),new WumpusSquare()},{new WumpusSquare(), new WumpusSquare(), new WumpusSquare(), new WumpusSquare(), new WumpusSquare(),new WumpusSquare(),new WumpusSquare(),new WumpusSquare(),new WumpusSquare(),new WumpusSquare()},{new WumpusSquare(), new WumpusSquare(), new WumpusSquare(), new WumpusSquare(), new WumpusSquare(),new WumpusSquare(),new WumpusSquare(),new WumpusSquare(),new WumpusSquare(),new WumpusSquare()},{new WumpusSquare(), new WumpusSquare(), new WumpusSquare(), new WumpusSquare(), new WumpusSquare(),new WumpusSquare(),new WumpusSquare(),new WumpusSquare(),new WumpusSquare(),new WumpusSquare()},{new WumpusSquare(), new WumpusSquare(), new WumpusSquare(), new WumpusSquare(), new WumpusSquare(),new WumpusSquare(),new WumpusSquare(),new WumpusSquare(),new WumpusSquare(),new WumpusSquare()},{new WumpusSquare(), new WumpusSquare(), new WumpusSquare(), new WumpusSquare(), new WumpusSquare(),new WumpusSquare(),new WumpusSquare(),new WumpusSquare(),new WumpusSquare(),new WumpusSquare()},{new WumpusSquare(), new WumpusSquare(), new WumpusSquare(), new WumpusSquare(), new WumpusSquare(),new WumpusSquare(),new WumpusSquare(),new WumpusSquare(),new WumpusSquare(),new WumpusSquare()},{new WumpusSquare(), new WumpusSquare(), new WumpusSquare(), new WumpusSquare(), new WumpusSquare(),new WumpusSquare(),new WumpusSquare(),new WumpusSquare(),new WumpusSquare(),new WumpusSquare()},{new WumpusSquare(), new WumpusSquare(), new WumpusSquare(), new WumpusSquare(), new WumpusSquare(),new WumpusSquare(),new WumpusSquare(),new WumpusSquare(),new WumpusSquare(),new WumpusSquare()}, };
+        int pitCount = 0;
+        while (pitCount != 10){
+            int row = (int) (Math.random() * 10);
+            int col = (int) (Math.random()*10);
+            if (!grid[row][col].getPit()){
+                grid[row][col].setPit(true);
+                pitCount++;
+            }
+        }
+        boolean goodGold = false;
+        while (!goodGold){
+            int row = (int) (Math.random() * 10);
+            int col = (int) (Math.random()*10);
+            if (!grid[row][col].getPit() && !grid[row][col].getLadder()){
+                grid[row][col].setGold(true);
+                goodGold = true;
+            }
+        }
 
     }
     public int getLadderCol(){
