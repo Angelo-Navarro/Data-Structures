@@ -86,6 +86,9 @@ public class WumpusMap {
     public int getLadderRow(){
         return ladderR;
     }
+    public WumpusSquare[][] getGrid(){
+        return grid;
+    }
     WumpusSquare getSquare(int col, int row){
         return grid[row][col];
     }
