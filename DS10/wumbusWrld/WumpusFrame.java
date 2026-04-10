@@ -8,7 +8,11 @@ public class WumpusFrame extends JFrame {
         super("Wumpus World!");
         setSize(500,800);
         setLayout(null);
-        add(new WumpusPanel());
+        WumpusPanel panel = new WumpusPanel();
+        panel.setBounds(0,0,500,500);
+        panel.setLayout(null);
+        panel.setVisible(true);
+        add(panel);
 
 
         setVisible(true);
