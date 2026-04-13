@@ -17,7 +17,6 @@ public class WumpusPanel extends JPanel implements KeyListener {
     private int status;
     private WumpusPlayer  player;
     private WumpusMap map;
-    private BufferedImage floor;
     private int toggle = 0;
     private JTextArea messageArea = new JTextArea();
     private JTextArea inventoryArea = new JTextArea();
@@ -25,9 +24,10 @@ public class WumpusPanel extends JPanel implements KeyListener {
     private boolean hasGold = false;
     private boolean hasArrow = true;
     private boolean cheatOn = false;
+    private BufferedImage floor;
     {
         try {
-            floor = ImageIO.read(new File("C:\\Users\\grape\\Documents\\GitHub\\Data-Structures\\DS10\\rsrc\\Floor.gif"));
+            floor = ImageIO.read(new File("C:\\Users\\K1635784\\OneDrive - Katy Independent School District\\GitHub\\Data-Structures\\DS10\\rsrc\\Floor.gif"));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -35,7 +35,7 @@ public class WumpusPanel extends JPanel implements KeyListener {
     private BufferedImage arrow;
     {
         try {
-            arrow = ImageIO.read(new File("C:\\Users\\grape\\Documents\\GitHub\\Data-Structures\\DS10\\rsrc\\arrow.gif"));
+            arrow = ImageIO.read(new File("C:\\Users\\K1635784\\OneDrive - Katy Independent School District\\GitHub\\Data-Structures\\DS10\\rsrc\\arrow.gif"));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -43,7 +43,7 @@ public class WumpusPanel extends JPanel implements KeyListener {
     private BufferedImage fog;
     {
         try {
-            fog = ImageIO.read(new File("C:\\Users\\grape\\Documents\\GitHub\\Data-Structures\\DS10\\rsrc\\black.GIF"));
+            fog = ImageIO.read(new File("C:\\Users\\K1635784\\OneDrive - Katy Independent School District\\GitHub\\Data-Structures\\DS10\\rsrc\\black.GIF"));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -51,7 +51,7 @@ public class WumpusPanel extends JPanel implements KeyListener {
     private BufferedImage gold;
     {
         try {
-            gold = ImageIO.read(new File("C:\\Users\\grape\\Documents\\GitHub\\Data-Structures\\DS10\\rsrc\\gold.gif"));
+            gold = ImageIO.read(new File("C:\\Users\\K1635784\\OneDrive - Katy Independent School District\\GitHub\\Data-Structures\\DS10\\rsrc\\gold.gif"));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -59,7 +59,7 @@ public class WumpusPanel extends JPanel implements KeyListener {
     private BufferedImage ladder;
     {
         try {
-            ladder = ImageIO.read(new File("C:\\Users\\grape\\Documents\\GitHub\\Data-Structures\\DS10\\rsrc\\ladder.gif"));
+            ladder = ImageIO.read(new File("C:\\Users\\K1635784\\OneDrive - Katy Independent School District\\GitHub\\Data-Structures\\DS10\\rsrc\\ladder.gif"));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -67,7 +67,7 @@ public class WumpusPanel extends JPanel implements KeyListener {
     private BufferedImage pit;
     {
         try {
-            pit = ImageIO.read(new File("C:\\Users\\grape\\Documents\\GitHub\\Data-Structures\\DS10\\rsrc\\pit.gif"));
+            pit = ImageIO.read(new File("C:\\Users\\K1635784\\OneDrive - Katy Independent School District\\GitHub\\Data-Structures\\DS10\\rsrc\\pit.gif"));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -75,7 +75,7 @@ public class WumpusPanel extends JPanel implements KeyListener {
     private BufferedImage breeze;
     {
         try {
-            breeze = ImageIO.read(new File("C:\\Users\\grape\\Documents\\GitHub\\Data-Structures\\DS10\\rsrc\\breeze.gif"));
+            breeze = ImageIO.read(new File("C:\\Users\\K1635784\\OneDrive - Katy Independent School District\\GitHub\\Data-Structures\\DS10\\rsrc\\breeze.gif"));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -83,7 +83,7 @@ public class WumpusPanel extends JPanel implements KeyListener {
     private BufferedImage wumpus;
     {
         try {
-            wumpus = ImageIO.read(new File("C:\\Users\\grape\\Documents\\GitHub\\Data-Structures\\DS10\\rsrc\\wumpus.gif"));
+            wumpus = ImageIO.read(new File("C:\\Users\\K1635784\\OneDrive - Katy Independent School District\\GitHub\\Data-Structures\\DS10\\rsrc\\wumpus.gif"));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -91,7 +91,7 @@ public class WumpusPanel extends JPanel implements KeyListener {
     private BufferedImage deadWumpus;
     {
         try {
-            deadWumpus = ImageIO.read(new File("C:\\Users\\grape\\Documents\\GitHub\\Data-Structures\\DS10\\rsrc\\deadwumpus.GIF"));
+            deadWumpus = ImageIO.read(new File("C:\\Users\\K1635784\\OneDrive - Katy Independent School District\\GitHub\\Data-Structures\\DS10\\rsrc\\deadwumpus.GIF"));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -99,7 +99,7 @@ public class WumpusPanel extends JPanel implements KeyListener {
     private BufferedImage stench;
     {
         try {
-            stench = ImageIO.read(new File("C:\\Users\\grape\\Documents\\GitHub\\Data-Structures\\DS10\\rsrc\\stench.gif"));
+            stench = ImageIO.read(new File("C:\\Users\\K1635784\\OneDrive - Katy Independent School District\\GitHub\\Data-Structures\\DS10\\rsrc\\stench.gif"));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -107,7 +107,7 @@ public class WumpusPanel extends JPanel implements KeyListener {
     private BufferedImage playerUp;
     {
         try {
-            playerUp = ImageIO.read(new File("C:\\Users\\grape\\Documents\\GitHub\\Data-Structures\\DS10\\rsrc\\playerUp.png"));
+            playerUp = ImageIO.read(new File("C:\\Users\\K1635784\\OneDrive - Katy Independent School District\\GitHub\\Data-Structures\\DS10\\rsrc\\playerUp.png"));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -115,7 +115,7 @@ public class WumpusPanel extends JPanel implements KeyListener {
     private BufferedImage playerDown;
     {
         try {
-            playerDown = ImageIO.read(new File("C:\\Users\\grape\\Documents\\GitHub\\Data-Structures\\DS10\\rsrc\\playerDown.png"));
+            playerDown = ImageIO.read(new File("C:\\Users\\K1635784\\OneDrive - Katy Independent School District\\GitHub\\Data-Structures\\DS10\\rsrc\\playerDown.png"));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -123,7 +123,7 @@ public class WumpusPanel extends JPanel implements KeyListener {
     private BufferedImage playerLeft;
     {
         try {
-            playerLeft = ImageIO.read(new File("C:\\Users\\grape\\Documents\\GitHub\\Data-Structures\\DS10\\rsrc\\playerLeft.png"));
+            playerLeft = ImageIO.read(new File("C:\\Users\\K1635784\\OneDrive - Katy Independent School District\\GitHub\\Data-Structures\\DS10\\rsrc\\playerLeft.png"));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -131,14 +131,15 @@ public class WumpusPanel extends JPanel implements KeyListener {
     private BufferedImage playerRight;
     {
         try {
-            playerRight = ImageIO.read(new File("C:\\Users\\grape\\Documents\\GitHub\\Data-Structures\\DS10\\rsrc\\playerRight.png"));
+            playerRight = ImageIO.read(new File("C:\\Users\\K1635784\\OneDrive - Katy Independent School District\\GitHub\\Data-Structures\\DS10\\rsrc\\playerRight.png"));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
     }
+
     public WumpusPanel(){
-        JPanel panel = new JPanel();
-        panel.setSize(500,500); //50x50 blauwcks
+        //JPanel panel = new JPanel();
+       // panel.setSize(500,500); //50x50 blauwcks
         setFocusable(true);
         addKeyListener(this);
         reset();
@@ -151,6 +152,7 @@ public class WumpusPanel extends JPanel implements KeyListener {
         g.setColor(Color.GRAY);
         g.fillRect(0,0,getWidth(),getHeight());
         WumpusSquare[][] grid = map.getGrid();
+        //g.drawImage(gold,550,0,null);
         int x = 0;
         int y = 0;
         for (int r = 0;  r < grid.length; r++){ //puts floors everywhere
@@ -183,6 +185,9 @@ public class WumpusPanel extends JPanel implements KeyListener {
                 if (grid[r][c].getBreeze()){
                     if (!grid[r][c].getPit()) {
                         g.drawImage(breeze, x, y, null);
+                    }
+                    if (grid[r][c].getPit()){
+                        grid[r][c].setBreeze(false);
                     }
                 }
                 if (grid[r][c].getStench()){
@@ -250,11 +255,13 @@ public class WumpusPanel extends JPanel implements KeyListener {
         messageArea.setBounds(0,120,300,200);
         messageArea.setForeground(Color.BLUE);
         messageArea.setBackground(Color.BLACK);
+        messageArea.setEditable(false);
         notifPanel.add(messageArea);
 
         inventoryArea.setBounds(0,30,300,50);
         inventoryArea.setForeground(Color.BLUE);
         inventoryArea.setBackground(Color.BLACK);
+        inventoryArea.setEditable(false);
         notifPanel.add(inventoryArea);
         updateInventory();
         updateMessages();
@@ -304,11 +311,19 @@ public class WumpusPanel extends JPanel implements KeyListener {
     }
     public void updateInventory(){
         inventoryArea.setText(""); // clear old messages
+        //ImageIcon arrow = new ImageIcon((Image)this.arrow);
+        //JLabel lbl_arrow = new JLabel(arrow);
+        //lbl_arrow.setBounds(0,50,50,50);
+        //ImageIcon gold = new ImageIcon((Image)this.gold);
+        //JLabel lbl_gold = new JLabel(gold);
+       // lbl_gold.setBounds(0,100,50,50);
         if (hasArrow){
             inventoryArea.append("-Arrow\n");
+            //notifPanel().add(lbl_arrow);
         }
         if (hasGold){
             inventoryArea.append("-Gold\n");
+            //notifPanel().add(lbl_gold);
         }
 
     }
@@ -396,7 +411,7 @@ public class WumpusPanel extends JPanel implements KeyListener {
                 }
             }
         }
-        if (key == 'n') {
+        if (key == 'n' && (status == WON || status == DEAD)) {
             reset();
         }
         else if (key == '*') {
