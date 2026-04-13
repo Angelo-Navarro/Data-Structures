@@ -7,6 +7,8 @@ public class WumpusMap {
     private WumpusSquare[][] grid = new WumpusSquare[10][10];
     private int ladderC;
     private int ladderR;
+    private int wumpusR;
+    private int wumpusC;
     public WumpusMap(){
         createMap();
     }
@@ -52,6 +54,8 @@ public class WumpusMap {
             int col = (int) (Math.random()*10);
             if (!grid[row][col].getPit() && !grid[row][col].getLadder()){
                 grid[row][col].setWumpus(true);
+                wumpusR = row;
+                wumpusC = col;
                 //stenches
                 if (row-1 > -1 && !grid[row-1][col].getPit()){ //up
                     grid[row-1][col].setStench(true);
@@ -80,6 +84,8 @@ public class WumpusMap {
             }
         }
     }
+    public int getWumpusR(){return wumpusR;}
+    public int getWumpusC(){return wumpusC;}
     public int getLadderCol(){
         return ladderC;
     }

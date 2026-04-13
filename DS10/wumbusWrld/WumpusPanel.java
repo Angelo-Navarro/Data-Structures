@@ -18,9 +18,16 @@ public class WumpusPanel extends JPanel implements KeyListener {
     private WumpusPlayer  player;
     private WumpusMap map;
     private BufferedImage floor;
+    private int toggle = 0;
+    private JTextArea messageArea = new JTextArea();
+    private JTextArea inventoryArea = new JTextArea();
+    private boolean deadWump = false;
+    private boolean hasGold = false;
+    private boolean hasArrow = true;
+    private boolean cheatOn = false;
     {
         try {
-            floor = ImageIO.read(new File("C:\\Users\\K1635784\\OneDrive - Katy Independent School District\\GitHub\\Data-Structures\\DS10\\rsrc\\Floor.gif"));
+            floor = ImageIO.read(new File("C:\\Users\\grape\\Documents\\GitHub\\Data-Structures\\DS10\\rsrc\\Floor.gif"));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -28,7 +35,7 @@ public class WumpusPanel extends JPanel implements KeyListener {
     private BufferedImage arrow;
     {
         try {
-            arrow = ImageIO.read(new File("C:\\Users\\K1635784\\OneDrive - Katy Independent School District\\GitHub\\Data-Structures\\DS10\\rsrc\\arrow.gif"));
+            arrow = ImageIO.read(new File("C:\\Users\\grape\\Documents\\GitHub\\Data-Structures\\DS10\\rsrc\\arrow.gif"));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -36,7 +43,7 @@ public class WumpusPanel extends JPanel implements KeyListener {
     private BufferedImage fog;
     {
         try {
-            fog = ImageIO.read(new File("C:\\Users\\K1635784\\OneDrive - Katy Independent School District\\GitHub\\Data-Structures\\DS10\\rsrc\\black.GIF"));
+            fog = ImageIO.read(new File("C:\\Users\\grape\\Documents\\GitHub\\Data-Structures\\DS10\\rsrc\\black.GIF"));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -44,7 +51,7 @@ public class WumpusPanel extends JPanel implements KeyListener {
     private BufferedImage gold;
     {
         try {
-            gold = ImageIO.read(new File("C:\\Users\\K1635784\\OneDrive - Katy Independent School District\\GitHub\\Data-Structures\\DS10\\rsrc\\gold.gif"));
+            gold = ImageIO.read(new File("C:\\Users\\grape\\Documents\\GitHub\\Data-Structures\\DS10\\rsrc\\gold.gif"));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -52,7 +59,7 @@ public class WumpusPanel extends JPanel implements KeyListener {
     private BufferedImage ladder;
     {
         try {
-            ladder = ImageIO.read(new File("C:\\Users\\K1635784\\OneDrive - Katy Independent School District\\GitHub\\Data-Structures\\DS10\\rsrc\\ladder.gif"));
+            ladder = ImageIO.read(new File("C:\\Users\\grape\\Documents\\GitHub\\Data-Structures\\DS10\\rsrc\\ladder.gif"));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -60,7 +67,7 @@ public class WumpusPanel extends JPanel implements KeyListener {
     private BufferedImage pit;
     {
         try {
-            pit = ImageIO.read(new File("C:\\Users\\K1635784\\OneDrive - Katy Independent School District\\GitHub\\Data-Structures\\DS10\\rsrc\\pit.gif"));
+            pit = ImageIO.read(new File("C:\\Users\\grape\\Documents\\GitHub\\Data-Structures\\DS10\\rsrc\\pit.gif"));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -68,7 +75,7 @@ public class WumpusPanel extends JPanel implements KeyListener {
     private BufferedImage breeze;
     {
         try {
-            breeze = ImageIO.read(new File("C:\\Users\\K1635784\\OneDrive - Katy Independent School District\\GitHub\\Data-Structures\\DS10\\rsrc\\breeze.gif"));
+            breeze = ImageIO.read(new File("C:\\Users\\grape\\Documents\\GitHub\\Data-Structures\\DS10\\rsrc\\breeze.gif"));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -76,7 +83,7 @@ public class WumpusPanel extends JPanel implements KeyListener {
     private BufferedImage wumpus;
     {
         try {
-            wumpus = ImageIO.read(new File("C:\\Users\\K1635784\\OneDrive - Katy Independent School District\\GitHub\\Data-Structures\\DS10\\rsrc\\wumpus.gif"));
+            wumpus = ImageIO.read(new File("C:\\Users\\grape\\Documents\\GitHub\\Data-Structures\\DS10\\rsrc\\wumpus.gif"));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -84,7 +91,7 @@ public class WumpusPanel extends JPanel implements KeyListener {
     private BufferedImage deadWumpus;
     {
         try {
-            deadWumpus = ImageIO.read(new File("C:\\Users\\K1635784\\OneDrive - Katy Independent School District\\GitHub\\Data-Structures\\DS10\\rsrc\\deadwumpus.GIF"));
+            deadWumpus = ImageIO.read(new File("C:\\Users\\grape\\Documents\\GitHub\\Data-Structures\\DS10\\rsrc\\deadwumpus.GIF"));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -92,7 +99,7 @@ public class WumpusPanel extends JPanel implements KeyListener {
     private BufferedImage stench;
     {
         try {
-            stench = ImageIO.read(new File("C:\\Users\\K1635784\\OneDrive - Katy Independent School District\\GitHub\\Data-Structures\\DS10\\rsrc\\stench.gif"));
+            stench = ImageIO.read(new File("C:\\Users\\grape\\Documents\\GitHub\\Data-Structures\\DS10\\rsrc\\stench.gif"));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -100,7 +107,7 @@ public class WumpusPanel extends JPanel implements KeyListener {
     private BufferedImage playerUp;
     {
         try {
-            playerUp = ImageIO.read(new File("C:\\Users\\K1635784\\OneDrive - Katy Independent School District\\GitHub\\Data-Structures\\DS10\\rsrc\\playerUp.png"));
+            playerUp = ImageIO.read(new File("C:\\Users\\grape\\Documents\\GitHub\\Data-Structures\\DS10\\rsrc\\playerUp.png"));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -108,7 +115,7 @@ public class WumpusPanel extends JPanel implements KeyListener {
     private BufferedImage playerDown;
     {
         try {
-            playerDown = ImageIO.read(new File("C:\\Users\\K1635784\\OneDrive - Katy Independent School District\\GitHub\\Data-Structures\\DS10\\rsrc\\playerDown.png"));
+            playerDown = ImageIO.read(new File("C:\\Users\\grape\\Documents\\GitHub\\Data-Structures\\DS10\\rsrc\\playerDown.png"));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -116,7 +123,7 @@ public class WumpusPanel extends JPanel implements KeyListener {
     private BufferedImage playerLeft;
     {
         try {
-            playerLeft = ImageIO.read(new File("C:\\Users\\K1635784\\OneDrive - Katy Independent School District\\GitHub\\Data-Structures\\DS10\\rsrc\\playerLeft.png"));
+            playerLeft = ImageIO.read(new File("C:\\Users\\grape\\Documents\\GitHub\\Data-Structures\\DS10\\rsrc\\playerLeft.png"));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -124,7 +131,7 @@ public class WumpusPanel extends JPanel implements KeyListener {
     private BufferedImage playerRight;
     {
         try {
-            playerRight = ImageIO.read(new File("C:\\Users\\K1635784\\OneDrive - Katy Independent School District\\GitHub\\Data-Structures\\DS10\\rsrc\\playerRight.png"));
+            playerRight = ImageIO.read(new File("C:\\Users\\grape\\Documents\\GitHub\\Data-Structures\\DS10\\rsrc\\playerRight.png"));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -132,8 +139,10 @@ public class WumpusPanel extends JPanel implements KeyListener {
     public WumpusPanel(){
         JPanel panel = new JPanel();
         panel.setSize(500,500); //50x50 blauwcks
-
+        setFocusable(true);
+        addKeyListener(this);
         reset();
+        requestFocusInWindow();
         repaint();
 
 
@@ -156,6 +165,9 @@ public class WumpusPanel extends JPanel implements KeyListener {
         y = 0;
         for (int r = 0;  r < grid.length; r++){ //writes everything else
             for (int c = 0; c < grid[0].length; c++){
+                if (grid[r][c].getDeadWumpus()){
+                    g.drawImage(deadWumpus,x,y,null);
+                }
                 if (grid[r][c].getWumpus()){
                     g.drawImage(wumpus,x,y,null);
                 }
@@ -169,7 +181,7 @@ public class WumpusPanel extends JPanel implements KeyListener {
                     g.drawImage(gold,x,y,null);
                 }
                 if (grid[r][c].getBreeze()){
-                    if (!grid[r][c].getLadder() && !grid[r][c].getPit()) {
+                    if (!grid[r][c].getPit()) {
                         g.drawImage(breeze, x, y, null);
                     }
                 }
@@ -192,7 +204,13 @@ public class WumpusPanel extends JPanel implements KeyListener {
                         g.drawImage(playerLeft,x,y,null);
                     }
                 }
+                boolean visited = map.getGrid()[r][c].getVisited();
 
+                if (!visited && !map.getGrid()[r][c].getLadder()) {
+                    if (!cheatOn) {
+                        g.drawImage(fog, x, y, null);
+                    }
+                }
                 x += 50;
             }
             x = 0;
@@ -206,50 +224,187 @@ public class WumpusPanel extends JPanel implements KeyListener {
         player = new WumpusPlayer();
         player.setColPosition(map.getLadderCol());
         player.setRowPosition(map.getLadderRow());
+        deadWump = false;
+        hasArrow = true;
+        hasGold = false;
+        messageArea.setText("");
+        updateInventory();
+
+    }
+    public JPanel notifPanel(){
+        JPanel notifPanel = new JPanel();
+        notifPanel.setLayout(null);
+        notifPanel.setBounds(0,510,500,290);
+        notifPanel.setBackground(Color.BLACK);
+
+        JLabel lbl_inventory = new JLabel("Inventory:");
+        lbl_inventory.setForeground(Color.RED); // text color
+        lbl_inventory.setBounds(0,0,200,50);
+        notifPanel.add(lbl_inventory);
+
+        JLabel lbl_messages = new JLabel("Messages:");
+        lbl_messages.setForeground(Color.RED); // text color
+        lbl_messages.setBounds(0,50,200,100);
+        notifPanel.add(lbl_messages);
+
+        messageArea.setBounds(0,120,300,200);
+        messageArea.setForeground(Color.BLUE);
+        messageArea.setBackground(Color.BLACK);
+        notifPanel.add(messageArea);
+
+        inventoryArea.setBounds(0,30,300,50);
+        inventoryArea.setForeground(Color.BLUE);
+        inventoryArea.setBackground(Color.BLACK);
+        notifPanel.add(inventoryArea);
+        updateInventory();
+        updateMessages();
+
+
+
+        return notifPanel;
+    }
+    public void updateMessages() {
+        messageArea.setText(""); // clear old messages
+
+        int r = player.getRowPosition();
+        int c = player.getColPosition();
+
+        WumpusSquare square = map.getGrid()[r][c];
+
+        if (square.getBreeze()) {
+            messageArea.append("You feel a breeze\n");
+        }
+        if (square.getStench() || square.getDeadWumpus()) {
+            messageArea.append("You smell a stench\n");
+        }
+        if (square.getGold()) {
+            messageArea.append("You see a glimmer, P to pick up\n");
+        }
+        if (square.getLadder()) {
+            messageArea.append("You bump into a ladder\n");
+        }
+        if (square.getPit()) {
+            messageArea.append("You fell down a pit to your death, N to restart\n");
+            status = DEAD;
+        }
+        if (square.getWumpus()) {
+            messageArea.append("You are eaten by the Wumpus, N to restart\n");
+            status = DEAD;
+        }
+        if (deadWump){
+            messageArea.append("You hear a scream\n");
+            deadWump = false;
+        }
+        if (status == WON){
+            messageArea.append("You Won! Press N to restart :-)\n");
+        }
+        messageArea.setCaretPosition(messageArea.getDocument().getLength());
+        messageArea.revalidate();
+        messageArea.repaint();
+    }
+    public void updateInventory(){
+        inventoryArea.setText(""); // clear old messages
+        if (hasArrow){
+            inventoryArea.append("-Arrow\n");
+        }
+        if (hasGold){
+            inventoryArea.append("-Gold\n");
+        }
+
     }
     @Override
     public void keyTyped(KeyEvent e) {
-        int code = e.getKeyCode();
-        if (code == KeyEvent.VK_W){
-            player.setRowPosition(player.getRowPosition()-1);
-            repaint();
-            System.out.print("yo");
+        char key = Character.toLowerCase(e.getKeyChar()); // handles uppercase input
+        if (status == PLAYING) {
+            if (key == 'w' && player.getRowPosition() - 1 > -1) {
+                player.setRowPosition(player.getRowPosition() - 1);
+                player.setDirection(0);
+                map.getGrid()[player.getRowPosition()][player.getColPosition()].setVisited(true);
+                updateMessages();
+            } else if (key == 's' && player.getRowPosition() + 1 < map.getGrid().length) {
+                player.setRowPosition(player.getRowPosition() + 1);
+                player.setDirection(2);
+                map.getGrid()[player.getRowPosition()][player.getColPosition()].setVisited(true);
+                updateMessages();
+            } else if (key == 'a' && player.getColPosition() - 1 > -1) {
+                player.setColPosition(player.getColPosition() - 1);
+                player.setDirection(3);
+                map.getGrid()[player.getRowPosition()][player.getColPosition()].setVisited(true);
+                updateMessages();
+            } else if (key == 'd' && player.getColPosition() + 1 < map.getGrid()[0].length) {
+                player.setColPosition(player.getColPosition() + 1);
+                player.setDirection(1);
+                map.getGrid()[player.getRowPosition()][player.getColPosition()].setVisited(true);
+                updateMessages();
+            } else if (key == 'i') {
+                System.out.println("shoot up");
+                player.setDirection(0);
+                if (map.getWumpusR() < player.getRowPosition() && map.getWumpusC() == player.getColPosition() && hasArrow){
+                    deadWump = true;
+                    map.getGrid()[map.getWumpusR()][map.getWumpusC()].setWumpus(false);
+                    map.getGrid()[map.getWumpusR()][map.getWumpusC()].setDeadWumpus(true);
+                }
+                hasArrow = false;
+                updateMessages();
+                updateInventory();
+            } else if (key == 'k') {
+                System.out.println("shoot down");
+                player.setDirection(2);
+                if (map.getWumpusR() > player.getRowPosition() && map.getWumpusC() == player.getColPosition() && hasArrow){
+                    deadWump = true;
+                    map.getGrid()[map.getWumpusR()][map.getWumpusC()].setWumpus(false);
+                    map.getGrid()[map.getWumpusR()][map.getWumpusC()].setDeadWumpus(true);
+                }
+                hasArrow = false;
+                updateMessages();
+                updateInventory();
+            } else if (key == 'j') {
+                System.out.println("shoot left");
+                player.setDirection(3);
+                if (map.getWumpusC() < player.getColPosition() && map.getWumpusR() == player.getRowPosition() && hasArrow){
+                    deadWump = true;
+                    map.getGrid()[map.getWumpusR()][map.getWumpusC()].setWumpus(false);
+                    map.getGrid()[map.getWumpusR()][map.getWumpusC()].setDeadWumpus(true);
+                }
+                hasArrow = false;
+                updateMessages();
+                updateInventory();
+            } else if (key == 'l') {
+                System.out.println("shoot right");
+                player.setDirection(1);
+                if (map.getWumpusC() > player.getColPosition() && map.getWumpusR() == player.getRowPosition() && hasArrow){
+                    deadWump = true;
+                    map.getGrid()[map.getWumpusR()][map.getWumpusC()].setWumpus(false);
+                    map.getGrid()[map.getWumpusR()][map.getWumpusC()].setDeadWumpus(true);
+                }
+                hasArrow = false;
+                updateMessages();
+                updateInventory();
+            } else if (key == 'p') {
+                System.out.println("pick up gold");
+                if (map.getGrid()[player.getRowPosition()][player.getColPosition()].getGold()){
+                    map.getGrid()[player.getRowPosition()][player.getColPosition()].setGold(false);
+                    hasGold = true;
+                    updateInventory();
+                    repaint();
+                }
+            } else if (key == 'c') {
+                System.out.println("climb ladder");
+                if (hasGold && map.getGrid()[player.getRowPosition()][player.getColPosition()].getLadder()){
+                    status = WON;
+                    updateMessages();
+                }
+            }
         }
-        /*
-‘w’
-Moves the player up one square
-‘s’
-Moves the player down one square
-‘a’
-Moves the player left one square
-‘d’
-Moves the player right one square
-‘i’
-Shoots upward
-(only works if you have an arrow)
-‘k’
-Shoots downward
-(only works if you have an arrow)
-‘j’
-Shoots left
-(only works if you have an arrow)
-‘l’
-Shoots right
-(only works if you have an arrow)
-‘c’
-Climbs the ladder
-(only works if you have the gold)
-‘p’
-Picks up the gold
-(only when on the square with the gold)
-‘n’
-Creates a new game
-(only works after you win or die)
-“*”
-Toggles on/off cheat mode
-(When on there will be no fog of war)
-       */
+        if (key == 'n') {
+            reset();
+        }
+        else if (key == '*') {
+            cheatOn = !cheatOn;
+            repaint();
+        }
 
+        repaint();
     }
 
     @Override

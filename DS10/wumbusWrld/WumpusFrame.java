@@ -12,10 +12,13 @@ public class WumpusFrame extends JFrame {
         panel.setBounds(0,0,500,500);
         panel.setLayout(null);
         panel.setVisible(true);
+        JPanel notif = panel.notifPanel();
+        add(notif);
         add(panel);
 
 
         setVisible(true);
+        panel.requestFocusInWindow();
     }
 
 }
