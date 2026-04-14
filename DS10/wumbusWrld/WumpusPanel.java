@@ -234,6 +234,7 @@ public class WumpusPanel extends JPanel implements KeyListener {
         hasGold = false;
         messageArea.setText("");
         updateInventory();
+        updateMessages();
 
     }
     public JPanel notifPanel(){
