@@ -19,7 +19,7 @@ public class WumpusPanel extends JPanel implements KeyListener {
     private WumpusMap map;
     private int toggle = 0;
     private JTextArea messageArea = new JTextArea();
-    private JTextArea inventoryArea = new JTextArea();
+    private JPanel inventoryPanel = new JPanel();
     private boolean deadWump = false;
     private boolean hasGold = false;
     private boolean hasArrow = true;
@@ -258,11 +258,10 @@ public class WumpusPanel extends JPanel implements KeyListener {
         messageArea.setEditable(false);
         notifPanel.add(messageArea);
 
-        inventoryArea.setBounds(0,30,300,50);
-        inventoryArea.setForeground(Color.BLUE);
-        inventoryArea.setBackground(Color.BLACK);
-        inventoryArea.setEditable(false);
-        notifPanel.add(inventoryArea);
+        inventoryPanel.setBounds(0,30,300,50);
+        inventoryPanel.setBackground(Color.BLACK);
+        inventoryPanel.setLayout(new FlowLayout(FlowLayout.LEFT));
+        notifPanel.add(inventoryPanel);
         updateInventory();
         updateMessages();
 
@@ -310,21 +309,17 @@ public class WumpusPanel extends JPanel implements KeyListener {
         messageArea.repaint();
     }
     public void updateInventory(){
-        inventoryArea.setText(""); // clear old messages
-        //ImageIcon arrow = new ImageIcon((Image)this.arrow);
-        //JLabel lbl_arrow = new JLabel(arrow);
-        //lbl_arrow.setBounds(0,50,50,50);
-        //ImageIcon gold = new ImageIcon((Image)this.gold);
-        //JLabel lbl_gold = new JLabel(gold);
-       // lbl_gold.setBounds(0,100,50,50);
+        inventoryPanel.removeAll(); // clear old icons
         if (hasArrow){
-            inventoryArea.append("-Arrow\n");
-            //notifPanel().add(lbl_arrow);
+            JLabel arrowLabel = new JLabel(new ImageIcon(arrow));
+            inventoryPanel.add(arrowLabel);
         }
         if (hasGold){
-            inventoryArea.append("-Gold\n");
-            //notifPanel().add(lbl_gold);
+            JLabel goldLabel = new JLabel(new ImageIcon(gold));
+            inventoryPanel.add(goldLabel);
         }
+        inventoryPanel.revalidate();
+        inventoryPanel.repaint();
 
     }
     @Override
