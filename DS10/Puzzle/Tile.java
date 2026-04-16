@@ -24,4 +24,7 @@ public class Tile {
     public void setColPos(int colPos){
         this.colPos = colPos;
     }
+    public boolean isEmpty(){
+        return (num == -1 || rowPos == -1 || colPos == -1);
+    }
 }
