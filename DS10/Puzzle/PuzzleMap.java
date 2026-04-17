@@ -46,6 +46,9 @@ public class PuzzleMap {
                 }
             }
         }
+        public Tile[][] getLayout(){
+            return layout;
+        }
         public String toString(){
             String s = "";
             for (int x = 0; x < layout.length; x++){
