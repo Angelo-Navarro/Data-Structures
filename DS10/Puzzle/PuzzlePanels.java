@@ -9,6 +9,7 @@ import java.awt.event.MouseListener;
 import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
+import java.util.ArrayList;
 
 public class PuzzlePanels extends JPanel implements MouseListener {
     private BufferedImage one;
@@ -19,7 +20,7 @@ public class PuzzlePanels extends JPanel implements MouseListener {
             throw new RuntimeException(e);
         }
     }
-    private JLabel lbl_one = new JLabel((Icon) one);
+   // private JLabel lbl_one = new JLabel((Icon) one);
     private BufferedImage two;
     {
         try {
@@ -28,7 +29,7 @@ public class PuzzlePanels extends JPanel implements MouseListener {
             throw new RuntimeException(e);
         }
     }
-    private JLabel lbl_two = new JLabel((Icon) two);
+    //private JLabel lbl_two = new JLabel((Icon) two);
     private BufferedImage three;
     {
         try {
@@ -37,7 +38,7 @@ public class PuzzlePanels extends JPanel implements MouseListener {
             throw new RuntimeException(e);
         }
     }
-    private JLabel lbl_three = new JLabel((Icon) three);
+   // private JLabel lbl_three = new JLabel((Icon) three);
     private BufferedImage four;
     {
         try {
@@ -46,7 +47,7 @@ public class PuzzlePanels extends JPanel implements MouseListener {
             throw new RuntimeException(e);
         }
     }
-    private JLabel lbl_four = new JLabel((Icon) four);
+   // private JLabel lbl_four = new JLabel((Icon) four);
     private BufferedImage five;
     {
         try {
@@ -55,7 +56,7 @@ public class PuzzlePanels extends JPanel implements MouseListener {
             throw new RuntimeException(e);
         }
     }
-    private JLabel lbl_five = new JLabel((Icon) five);
+   // private JLabel lbl_five = new JLabel((Icon) five);
     private BufferedImage six;
     {
         try {
@@ -64,7 +65,7 @@ public class PuzzlePanels extends JPanel implements MouseListener {
             throw new RuntimeException(e);
         }
     }
-    private JLabel lbl_six = new JLabel((Icon) six);
+   // private JLabel lbl_six = new JLabel((Icon) six);
     private BufferedImage seven;
     {
         try {
@@ -73,7 +74,7 @@ public class PuzzlePanels extends JPanel implements MouseListener {
             throw new RuntimeException(e);
         }
     }
-    private JLabel lbl_seven = new JLabel((Icon) seven);
+  //  private JLabel lbl_seven = new JLabel((Icon) seven);
     private BufferedImage eight;
     {
         try {
@@ -82,7 +83,7 @@ public class PuzzlePanels extends JPanel implements MouseListener {
             throw new RuntimeException(e);
         }
     }
-    private JLabel lbl_eight = new JLabel((Icon) eight);
+   // private JLabel lbl_eight = new JLabel((Icon) eight);
     private BufferedImage nine;
     {
         try {
@@ -91,7 +92,7 @@ public class PuzzlePanels extends JPanel implements MouseListener {
             throw new RuntimeException(e);
         }
     }
-    private JLabel lbl_nine = new JLabel((Icon) nine);
+  //  private JLabel lbl_nine = new JLabel((Icon) nine);
     private BufferedImage ten;
     {
         try {
@@ -100,7 +101,7 @@ public class PuzzlePanels extends JPanel implements MouseListener {
             throw new RuntimeException(e);
         }
     }
-    private JLabel lbl_ten = new JLabel((Icon) ten);
+  //  private JLabel lbl_ten = new JLabel((Icon) ten);
     private BufferedImage eleven;
     {
         try {
@@ -109,7 +110,7 @@ public class PuzzlePanels extends JPanel implements MouseListener {
             throw new RuntimeException(e);
         }
     }
-    private JLabel lbl_eleven = new JLabel((Icon) eleven);
+  //  private JLabel lbl_eleven = new JLabel((Icon) eleven);
     private BufferedImage twelve;
     {
         try {
@@ -118,7 +119,7 @@ public class PuzzlePanels extends JPanel implements MouseListener {
             throw new RuntimeException(e);
         }
     }
-    private JLabel lbl_twelve = new JLabel((Icon) twelve);
+  //  private JLabel lbl_twelve = new JLabel((Icon) twelve);
     private BufferedImage thirteen;
     {
         try {
@@ -127,7 +128,7 @@ public class PuzzlePanels extends JPanel implements MouseListener {
             throw new RuntimeException(e);
         }
     }
-    private JLabel lbl_thirteen = new JLabel((Icon) thirteen);
+  //  private JLabel lbl_thirteen = new JLabel((Icon) thirteen);
     private BufferedImage fourteen;
     {
         try {
@@ -136,7 +137,7 @@ public class PuzzlePanels extends JPanel implements MouseListener {
             throw new RuntimeException(e);
         }
     }
-    private JLabel lbl_fourteen = new JLabel((Icon) fourteen);
+   // private JLabel lbl_fourteen = new JLabel((Icon) fourteen);
     private BufferedImage fifteen;
     {
         try {
@@ -145,7 +146,7 @@ public class PuzzlePanels extends JPanel implements MouseListener {
             throw new RuntimeException(e);
         }
     }
-    private JLabel lbl_fifteen = new JLabel((Icon) fifteen);
+  //  private JLabel lbl_fifteen = new JLabel((Icon) fifteen);
     private BufferedImage empty;
     {
         try {
@@ -154,34 +155,53 @@ public class PuzzlePanels extends JPanel implements MouseListener {
             throw new RuntimeException(e);
         }
     }
-    private JLabel lbl_empty = new JLabel((Icon) empty);
+  //  private JLabel lbl_empty = new JLabel((Icon) empty);
+    private ArrayList<BufferedImage> labels = new ArrayList<>();
     PuzzleMap map = new PuzzleMap();
     Tile[][] layout;
     public PuzzlePanels(){
-        lbl_one.addMouseListener(new MouseAdapter() {
-            @Override
-            public void mouseClicked(MouseEvent e) {
-                System.out.println("Image clicked!");
-            }
-        });
+        setLayout(null);
+        reset();
+        labels.add(one);
+        labels.add(two);
+        labels.add(three);
+        labels.add(four);
+        labels.add(five);
+        labels.add(six);
+        labels.add(seven);
+        labels.add(eight);
+        labels.add(nine);
+        labels.add(ten);
+        labels.add(eleven);
+        labels.add(twelve);
+        labels.add(thirteen);
+        labels.add(fourteen);
+        labels.add(fifteen);
+        labels.add(empty);
+        repaint();
+        setVisible(true);
+    }
+    public void reset(){
         map = new PuzzleMap();
         layout = map.getLayout();
-        setLayout(null);
-        setVisible(true);
-
-
-
     }
     public void paint(Graphics g){
         int x = 0;
         int y  =0;
         for (int r = 0;  r < layout.length; r++ ){
             for (int c = 0; c < layout[0].length; c++){
-                if (layout[r][c].getNum() == 1){
-                    
+                for (int z = 0; z < 16; z++){
+                    if (layout[r][c].getNum() == -1){
+                        g.drawImage (empty, x,y,null);
+                    }
+                    if (layout[r][c].getNum()-1 == z){
+                        g.drawImage(labels.get(z),x,y,null);
+                    }
                 }
+                x += 200;
             }
-            y += 50;
+            x = 0;
+            y += 170;
         }
     }
 
