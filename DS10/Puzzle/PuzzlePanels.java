@@ -156,11 +156,24 @@ public class PuzzlePanels extends JPanel implements MouseListener {
         }
     }
   //  private JLabel lbl_empty = new JLabel((Icon) empty);
+    private JLabel lbl_moves = new JLabel("Moves: ");
+    private JPanel movesPanel = new JPanel();
     private ArrayList<BufferedImage> labels = new ArrayList<>();
     PuzzleMap map = new PuzzleMap();
     Tile[][] layout;
+    private int counter;
     public PuzzlePanels(){
         setLayout(null);
+        addMouseListener(this);
+        setFocusable(true);
+        setBackground(Color.MAGENTA);
+        lbl_moves.setBounds(0,0,100,100);
+        lbl_moves.setForeground(Color.GREEN);
+        movesPanel.setBounds(0,0,200,100);
+        movesPanel.setLayout(null);
+        movesPanel.add(lbl_moves);
+        movesPanel.setVisible(true);
+        add(movesPanel);
         reset();
         labels.add(one);
         labels.add(two);
@@ -184,10 +197,15 @@ public class PuzzlePanels extends JPanel implements MouseListener {
     public void reset(){
         map = new PuzzleMap();
         layout = map.getLayout();
+        repaint();
     }
     public void paint(Graphics g){
-        int x = 0;
-        int y  =0;
+        g.setColor(Color.GRAY);
+        g.fillRect(0,0,getWidth(),getHeight());
+        g.setColor(Color.GREEN);
+        g.drawString(("Moves: " + counter), 700,100);
+        int x = 75;
+        int y = 200;
         for (int r = 0;  r < layout.length; r++ ){
             for (int c = 0; c < layout[0].length; c++){
                 for (int z = 0; z < 16; z++){
@@ -200,14 +218,23 @@ public class PuzzlePanels extends JPanel implements MouseListener {
                 }
                 x += 200;
             }
-            x = 0;
+            x = 75;
             y += 170;
         }
     }
-
     @Override
     public void mouseClicked(MouseEvent e) {
-
+        int x = e.getX();
+        int y = e.getY();
+        int r = -1;
+        int c = -1;
+        if ((x > 75 && x < 275) && (y > 200 && y < 370)){ //top left
+            r = 0;
+            c = 0;
+            map.moveThings(r,c);
+        }
+        counter++;
+        repaint();
     }
 
     @Override

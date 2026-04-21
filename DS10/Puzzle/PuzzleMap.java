@@ -46,6 +46,29 @@ public class PuzzleMap {
                 }
             }
         }
+        public void moveThings(int r, int c){
+        int holdNum = -1;
+            if (r-1 > -1 && layout[r-1][c].isEmpty()){ //up
+                holdNum = layout[r][c].getNum();
+                layout[r][c] = new Tile(-1,r,c);
+                layout[r-1][c]= new Tile(holdNum,r-1,c);
+            }
+            else if (r+1 < layout.length && layout[r+1][c].isEmpty()){//down
+                holdNum = layout[r][c].getNum();
+                layout[r][c] = new Tile(-1,r,c);
+                layout[r+1][c] = new Tile(holdNum,r+1,c);
+            }else if (c-1 > -1 && layout[r][c-1].isEmpty()){ //left
+                holdNum = layout[r][c].getNum();
+                layout[r][c] = new Tile(-1,r,c);
+                layout[r][c-1] = new Tile(holdNum,r,c-1);
+            }else if (c+1 < layout[0].length && layout[r][c].isEmpty()){ //right
+                holdNum = layout[r][c].getNum();
+                layout[r][c] = new Tile(-1, r,c);
+                layout[r][c+1] = new Tile(holdNum,r,c+1);
+            } else{
+                System.out.print("no moves good");
+            }
+        }
         public Tile[][] getLayout(){
             return layout;
         }
