@@ -1,7 +1,7 @@
 package Puzzle;
 
 public class PuzzleMap {
-    private int moves = 676767;
+    private int moves = 6767;
     private Tile[][] layout = new Tile[4][4];
     public PuzzleMap(){
         createMap();
@@ -13,10 +13,8 @@ public class PuzzleMap {
                 {new Tile(9, 2, 0), new Tile(10, 2, 1), new Tile(11, 2, 2), new Tile(12, 2, 3)},
                 {new Tile(13, 3, 0), new Tile(14, 3, 1), new Tile(15, 3, 2), new Tile(-1, 3, 3)}
         };
-
-        int r = 3; // empty tile row
-        int c = 3; // empty tile col
-
+        int r = 3;
+        int c = 3;
         for (int x = 0; x < moves; x++) {
             int dir = (int)(Math.random() * 4);
             int newR = r;
