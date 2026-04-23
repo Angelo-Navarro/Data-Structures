@@ -380,7 +380,7 @@ public class PuzzlePanels extends JPanel implements MouseListener {
         g.drawString("Numbers", toggleX + 20, toggleY + 30);
         g.drawString("Images", toggleX + 120, toggleY + 30);
         g.setColor(Color.GREEN);
-        if (showNumbers) {
+        if (!showNumbers) {
             g.fillRect(toggleX, toggleY, w/2, h);
         } else {
             g.fillRect(toggleX + w/2, toggleY, w/2, h);
@@ -415,87 +415,11 @@ public class PuzzlePanels extends JPanel implements MouseListener {
         }
     }
     @Override
-    public void mouseClicked(MouseEvent e) { //note: 20 x gap, 10 y gap
-        /*int x = e.getX();
-        int y = e.getY();
-        int r = -1;
-        int c = -1;
-        if ((x > 75 && x < 275) && (y > 200 && y < 370)){ //r0 c0
-            r = 0;
-            c = 0;
-            map.moveThings(r,c);
-        } else if ((x > 295 && x < 495) && (y > 200 && y < 370)){ //r0 c1
-            r = 0;
-            c = 1;
-            map.moveThings(r,c);
-        } else if ((x > 315 && x < 515) && (y > 200 && y < 370)){ // r0 c2
-            r = 0;
-            c = 2;
-            map.moveThings(r,c);
-        } else if ((x > 535 && x < 735) && (y > 200 && y < 370)){ //r0 c3
-            r = 0;
-            c = 3;
-            map.moveThings(r,c);
-        }
-        else if ((x > 75 && x < 275) && (y > 380 && y < 550)){ //r1 c0
-            r = 1;
-            c = 0;
-            map.moveThings(r,c);
-        } else if ((x > 295 && x < 495) && (y > 380 && y < 550)){ //r1 c1
-            r = 1;
-            c = 1;
-            map.moveThings(r,c);
-        } else if ((x > 315 && x < 515) && (y > 380 && y < 550)){ // r1 c2
-            r = 1;
-            c = 2;
-            map.moveThings(r,c);
-        } else if ((x > 535 && x < 735) && (y > 380 && y < 550)){ //r1 c3
-            r = 1;
-            c = 3;
-            map.moveThings(r,c);
-        }
-        else if ((x > 75 && x < 275) && (y > 560 && y < 730)){ //r2 c0
-            r = 2;
-            c = 0;
-            map.moveThings(r,c);
-        } else if ((x > 295 && x < 495) && (y > 560 && y < 730)){ //r2 c1
-            r = 2;
-            c = 1;
-            map.moveThings(r,c);
-        } else if ((x > 315 && x < 515) && (y > 560 && y < 730)){ // r2 c2
-            r = 2;
-            c = 2;
-            map.moveThings(r,c);
-        } else if ((x > 535 && x < 735) && (y > 560 && y < 730)){ //r2 c3
-            r = 2;
-            c = 3;
-            map.moveThings(r,c);
-        }
-        else if ((x > 75 && x < 275) && (y > 740 && y < 910)){ //r3 c0
-            r = 3;
-            c = 0;
-            map.moveThings(r,c);
-        } else if ((x > 295 && x < 495) && (y > 740 && y < 910)){ //r3 c1
-            r = 3;
-            c = 1;
-            map.moveThings(r,c);
-        } else if ((x > 315 && x < 515) && (y > 740 && y < 910)){ // r3 c2
-            r = 3;
-            c = 2;
-            map.moveThings(r,c);
-        } else if ((x > 535 && x < 735) && (y > 740 && y < 910)){ //r3 c3
-            r = 3;
-            c = 3;
-            map.moveThings(r,c);
-        }else{
-            counter--;
-        }
-        counter++;
-        repaint();*/
+    public void mouseClicked(MouseEvent e) {
     }
 
     @Override
-    public void mousePressed(MouseEvent e) {
+    public void mousePressed(MouseEvent e) { //note: 20 x gap, 10 y gap
         if (status == PLAYING) {
             int startX = 75;
             int startY = 200;
